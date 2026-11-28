@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض الوسيط والمنوال والمدى</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600..800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+*{margin:0}
+html,body{height:100%;background:#0E1430;overflow:hidden}
+body{font:32px/1.2 sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;display:none}
+#stage>section.on{display:flex}
+h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}
+p,li,h1,h2,h3,td,th{overflow-wrap:break-word}
+table{width:100%;border-collapse:separate;border-spacing:0;border:solid #0003;border-width:2px 0 0 2px}
+th,td{padding:.35em .6em;text-align:right;border:solid #0003;border-width:0 2px 2px 0}
+:root{--ink:#14213D;--paper:#FBFBF8;--tint:#EEF2FF;--band:#1D3DB8;--sun:#FFC83D;--med:#1D5FE0;--mod:#E2620B;--rng:#0C8F4F;--avg:#8A2BE2;--body:#3C4766;--pale:#DCE4FF}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;text-align:right;display:flex;flex-direction:column;gap:40px}
+section.act{background:var(--band);color:var(--paper)}
+section.tint{background:var(--tint)}
+h1{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:120px;font-weight:800;line-height:1.1}
+h2{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:72px;font-weight:800;line-height:1.15}
+h3{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:44px;font-weight:700;line-height:1.2}
+p{font-size:32px;line-height:1.5;color:var(--body)}
+section.act p{color:var(--pale)}
+section.act h3{color:var(--paper)}
+.lead{font-size:46px;line-height:1.4}
+.head{display:flex;flex-direction:column;gap:16px}
+.pill{align-self:flex-start;background:var(--sun);color:var(--ink);font-size:28px;font-weight:700;padding:6px 28px;border-radius:40px}
+section.act .pill{color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.tile{box-sizing:border-box;width:120px;height:120px;border-radius:24px;border:4px solid var(--ink);background:#FDFDFB;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #C9D2EC}
+.tile p{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:56px;font-weight:800;color:var(--ink);line-height:1}
+section.act .tile p{color:var(--ink)}
+.tile.sm{width:96px;height:96px;border-radius:20px}
+.tile.sm p{font-size:44px}
+.tile.med{background:var(--med);border:4px solid var(--med)}
+.tile.mod{background:var(--mod);border:4px solid var(--mod)}
+.tile.med p{color:var(--paper)}
+.tile.mod p{color:var(--paper)}
+section.act .tile.med p{color:var(--paper)}
+section.act .tile.mod p{color:var(--paper)}
+.tile.rng{border:8px solid var(--rng)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
+.cols4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px}
+.card{background:#FDFDFB;padding:36px;border-radius:28px;border-top:14px solid var(--band);display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 #D9E0F5}
+section.act .card{background:#2A4CC6;box-shadow:none;border-top:14px solid var(--sun)}
+.card.med{border-top:14px solid var(--med)}
+.card.mod{border-top:14px solid var(--mod)}
+.card.rng{border-top:14px solid var(--rng)}
+.card.avg{border-top:14px solid var(--avg)}
+.card .num{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:64px;font-weight:800;color:var(--ink);line-height:1.1}
+.card .num.med{color:var(--med)}
+.card .num.mod{color:var(--mod)}
+.card .num.rng{color:var(--rng)}
+.card .num.avg{color:var(--avg)}
+.steps{font-size:40px;line-height:1.5;color:var(--paper)}
+.steps li{margin-bottom:14px}
+.qs{font-size:36px;line-height:1.5;color:var(--ink)}
+.qs li{margin-bottom:12px}
+.go{align-self:flex-start;background:var(--sun);color:var(--ink);font-size:32px;font-weight:700;padding:16px 40px;border-radius:20px}
+.go a{color:var(--ink)}
+.note{font-size:28px}
+.formula{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:56px;font-weight:800;color:var(--ink);line-height:1.2}
+.spacer{flex:1}
+.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.arrow{font-size:32px;font-weight:700;color:var(--band)}
+table{font-size:32px;color:var(--ink);width:100%}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+#nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#14213DCC;color:#fff;padding:6px 12px;border-radius:99px;font:600 16px 'IBM Plex Sans Arabic',Tahoma,sans-serif;z-index:5}
+#nav button,#nav a{min-width:44px;min-height:44px;border:0;border-radius:99px;background:#FFC83D;color:#14213D;font:700 16px inherit;font-family:inherit;cursor:pointer;padding:0 14px;display:grid;place-items:center;text-decoration:none}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="act" data-transition="fade">
+<p class="pill">الفصل ٢: الإحصاء والتمثيلات البيانية · الدرس ٢-٥</p>
+<h1>الوسيط والمنوال والمدى</h1>
+<p class="lead">أجد الوسيط والمنوال والمدى لمجموعة بيانات، وأفسّرها.</p>
+<div class="spacer"></div>
+<div class="tiles">
+<div class="tile rise" style="--i:0"><p>٤</p></div>
+<div class="tile rise" style="--i:1"><p>٥</p></div>
+<div class="tile rise" style="--i:2"><p>٧</p></div>
+<div class="tile med rise" style="--i:3"><p>٨</p></div>
+<div class="tile mod rise" style="--i:4"><p>٩</p></div>
+<div class="tile mod rise" style="--i:5"><p>٩</p></div>
+<div class="tile rise" style="--i:6"><p>١٥</p></div>
+</div>
+<p class="note">الصف السادس الابتدائي · حصة واحدة (٤٥ دقيقة) · العمل في ٤ مجموعات</p>
+
+</section>
+<section id="goal">
+<div class="head"><p class="pill">فكرة الدرس</p><h2>ماذا سنتعلم اليوم؟</h2></div>
+<div class="cols">
+<div class="card rise" style="--i:0"><h3>الهدف</h3><p class="lead" style="color:#14213D">أجد الوسيط والمنوال والمدى لمجموعة بيانات، وأفسّر ما تخبرني به.</p></div>
+<div class="card rise" style="--i:1"><h3>المفردات</h3>
+<div class="cols">
+<p class="pill" style="background:#EEF2FF">مقاييس النزعة المركزية</p>
+<p class="pill" style="background:#1D5FE0;color:#FBFBF8">الوسيط</p>
+<p class="pill" style="background:#E2620B;color:#FBFBF8">المنوال</p>
+<p class="pill" style="background:#0C8F4F;color:#FBFBF8">المدى</p>
+</div></div>
+</div>
+<p>نتذكّر من الدرس السابق: <b>المتوسط الحسابي</b> = مجموع القيم ÷ عددها.</p>
+
+</section>
+<section id="ready" class="tint">
+<div class="head"><p class="pill">استعد · ص ٧٥</p><h2>أعاصير المحيط الأطلسي</h2></div>
+<p class="lead">عدد أعاصير المحيط الأطلسي في عدة سنوات:</p>
+<div class="tiles">
+<div class="tile rise" style="--i:0"><p>٨</p></div>
+<div class="tile rise" style="--i:1"><p>٩</p></div>
+<div class="tile rise" style="--i:2"><p>٤</p></div>
+<div class="tile rise" style="--i:3"><p>٧</p></div>
+<div class="tile rise" style="--i:4"><p>٩</p></div>
+<div class="tile rise" style="--i:5"><p>١٥</p></div>
+<div class="tile rise" style="--i:6"><p>٥</p></div>
+</div>
+<ol class="qs">
+<li>رتّبي البيانات من الأصغر إلى الأكبر. ما المفردة التي تقع في منتصف القائمة؟</li>
+<li>قارني هذا العدد بالمتوسط الحسابي للبيانات.</li>
+</ol>
+
+</section>
+<section id="act1" class="act">
+<div class="head"><p class="pill">نشاط ١ · حركي · ٥ دقائق</p><h2>الطابور الحي</h2></div>
+<ol class="steps">
+<li>تقف ٧ طالبات أمام الصف، مع كل واحدة بطاقة عليها أحد أعداد الأعاصير.</li>
+<li>يرتّبهن الصف من الأصغر إلى الأكبر. من تقف في المنتصف؟ <b>الوسيط</b></li>
+<li>هل تتشابه بطاقتان؟ <b>المنوال</b></li>
+<li>تمدّ طالبتا الطرفين حبلاً بينهما: طوله ١٥ − ٤ = ١١ <b>المدى</b></li>
+</ol>
+<div class="tiles">
+<div class="tile rng"><p>٤</p></div>
+<div class="tile"><p>٥</p></div>
+<div class="tile"><p>٧</p></div>
+<div class="tile med"><p>٨</p></div>
+<div class="tile mod"><p>٩</p></div>
+<div class="tile mod"><p>٩</p></div>
+<div class="tile rng"><p>١٥</p></div>
+</div>
+
+</section>
+<section id="vocab">
+<div class="head"><p class="pill">المفردات</p><h2>مقاييس النزعة المركزية</h2></div>
+<p class="lead">أعداد تصف <b>مركز تجمّع البيانات</b>، وهي ثلاثة:</p>
+<div class="cols3">
+<div class="card avg rise" style="--i:0"><h3>المتوسط الحسابي</h3><p>مجموع القيم ÷ عددها</p></div>
+<div class="card med rise" style="--i:1"><h3>الوسيط</h3><p>العدد الأوسط بعد ترتيب البيانات</p></div>
+<div class="card mod rise" style="--i:2"><h3>المنوال</h3><p>القيمة الأكثر تكراراً</p></div>
+</div>
+<p>أما <b>المدى</b> فلا يصف المركز، بل يصف مقدار تباعد البيانات أو تقاربها.</p>
+<p class="go">نشاط رقمي: <a href="index.html#cards">افتحي بطاقات المفردات</a></p>
+
+</section>
+<section id="act2" class="act">
+<div class="head"><p class="pill">نشاط ٢ · حركي · ٥ دقائق</p><h2>أين ذهب الوسيط؟</h2></div>
+<ol class="steps">
+<li>تنضم طالبة ثامنة ببطاقة ٦ إلى الطابور، فيصبح عدد البيانات زوجياً.</li>
+<li>من في المنتصف الآن؟ لا أحد! بل طالبتان: ٧ و٨.</li>
+<li>تخطو الطالبتان نحو بعضهما وتلتقيان في المنتصف.</li>
+</ol>
+<div class="tiles">
+<div class="tile"><p>٤</p></div><div class="tile"><p>٥</p></div><div class="tile"><p>٦</p></div><div class="tile med"><p>٧</p></div><div class="tile med"><p>٨</p></div><div class="tile"><p>٩</p></div><div class="tile"><p>٩</p></div><div class="tile"><p>١٥</p></div>
+</div>
+<h3>الوسيط = (٧ + ٨) ÷ ٢ = ٧٫٥</h3>
+
+</section>
+<section id="median">
+<div class="head"><p class="pill">مفهوم أساسي · ص ٧٥</p><h2>الوسيط</h2></div>
+<p class="lead">هو العدد الأوسط للبيانات المرتبة من الأصغر إلى الأكبر أو العكس.</p>
+<div class="cols">
+<div class="card med rise" style="--i:0"><h3>عدد البيانات فردي</h3>
+<div class="tiles">
+<div class="tile sm"><p>٣</p></div><div class="tile sm"><p>٤</p></div><div class="tile sm med"><p>٨</p></div><div class="tile sm"><p>١٠</p></div><div class="tile sm"><p>١٢</p></div>
+</div>
+<p>الوسيط هو العدد الأوسط: <b>٨</b></p></div>
+<div class="card med rise" style="--i:1"><h3>عدد البيانات زوجي</h3>
+<div class="tiles">
+<div class="tile sm"><p>٢</p></div><div class="tile sm"><p>٤</p></div><div class="tile sm med"><p>٦</p></div><div class="tile sm med"><p>٨</p></div><div class="tile sm"><p>١١</p></div><div class="tile sm"><p>١٢</p></div>
+</div>
+<p>متوسط العددين الأوسطين: (٦ + ٨) ÷ ٢ = <b>٧</b></p></div>
+</div>
+
+</section>
+<section id="mode">
+<div class="head"><p class="pill">مفهوم أساسي · ص ٧٥</p><h2>المنوال</h2></div>
+<p class="lead">هو القيمة أو القيم الأكثر تكراراً في البيانات.</p>
+<div class="cols" style="grid-template-columns:1.15fr 1fr">
+<div class="card mod rise" style="--i:0"><h3>قد يكون للبيانات منوالان</h3>
+<div class="tiles" style="gap:14px">
+<div class="tile sm"><p>١٢</p></div><div class="tile sm"><p>٢٣</p></div><div class="tile sm mod"><p>٢٨</p></div><div class="tile sm mod"><p>٢٨</p></div><div class="tile sm"><p>٣٢</p></div><div class="tile sm mod"><p>٤٦</p></div><div class="tile sm mod"><p>٤٦</p></div>
+</div>
+<p>المنوالان: <b>٢٨ و٤٦</b></p></div>
+<div class="card mod rise" style="--i:1"><h3>وقد لا يوجد منوال</h3>
+<div class="tiles" style="gap:14px">
+<div class="tile sm"><p>٧٠</p></div><div class="tile sm"><p>٧٤</p></div><div class="tile sm"><p>٧٥</p></div><div class="tile sm"><p>٨٢</p></div><div class="tile sm"><p>٨٣</p></div><div class="tile sm"><p>٨٨</p></div>
+</div>
+<p>لم تتكرر أي قيمة، فنقول: <b>لا يوجد منوال</b>، ولا نكتب صفراً.</p></div>
+</div>
+
+</section>
+<section id="birds" class="tint">
+<div class="head"><p class="pill">مثال ١ · ص ٧٥</p><h2>عدد الطيور النادرة في ١١ حديقة حيوان</h2></div>
+<div class="tiles">
+<div class="tile"><p>٢٨</p></div><div class="tile"><p>٣٦</p></div><div class="tile"><p>١٨</p></div><div class="tile"><p>٢٥</p></div><div class="tile"><p>١٢</p></div><div class="tile"><p>٤٤</p></div><div class="tile"><p>١٨</p></div><div class="tile"><p>٤٢</p></div><div class="tile"><p>٣٤</p></div><div class="tile"><p>١٦</p></div><div class="tile"><p>٣٠</p></div>
+</div>
+<p class="arrow">بعد الترتيب من الأصغر إلى الأكبر:</p>
+<div class="tiles">
+<div class="tile rise" style="--i:0"><p>١٢</p></div><div class="tile rise" style="--i:1"><p>١٦</p></div><div class="tile mod rise" style="--i:2"><p>١٨</p></div><div class="tile mod rise" style="--i:3"><p>١٨</p></div><div class="tile rise" style="--i:4"><p>٢٥</p></div><div class="tile med rise" style="--i:5"><p>٢٨</p></div><div class="tile rise" style="--i:6"><p>٣٠</p></div><div class="tile rise" style="--i:7"><p>٣٤</p></div><div class="tile rise" style="--i:8"><p>٣٦</p></div><div class="tile rise" style="--i:9"><p>٤٢</p></div><div class="tile rise" style="--i:10"><p>٤٤</p></div>
+</div>
+<p class="lead" style="color:#14213D"><span style="color:#1D5FE0"><b>الوسيط ٢٨</b></span>: قبله ٥ قيم وبعده ٥ قيم. <span style="color:#E2620B"><b>المنوال ١٨</b></span>: تكرر مرتين.</p>
+
+</section>
+<section id="act3" class="act">
+<div class="head"><p class="pill">نشاط ٣ · سحب وإفلات · ٦ دقائق</p><h2>رتّبي واكتشفي</h2></div>
+<div class="cols">
+<ol class="steps">
+<li>افتحي النشاط على جهاز المجموعة.</li>
+<li>اسحبي البطاقات ورتّبيها من الأصغر إلى الأكبر، ثم تحقّقي.</li>
+<li>اضغطي على الوسيط، ثم على المنوال، ثم اختاري المدى.</li>
+<li>تتناوب الطالبات على الجهاز في كل جولة.</li>
+</ol>
+<div class="card"><h3>أربع جولات</h3>
+<p>١. الطيور النادرة (مثال ١)</p>
+<p>٢. البنايات (تحقق أ)</p>
+<p>٣. درجات الحرارة: عدد زوجي!</p>
+<p>٤. سرعات الحيوانات (تحقق ج)</p></div>
+</div>
+<p class="go"><a href="index.html#sort">افتحي النشاط: رتّبي واكتشفي</a></p>
+
+</section>
+<section id="range">
+<div class="head"><p class="pill">مثال ٢ · ص ٧٦: التوفير الأسبوعي لعدد من العمّال بالريال</p><h2>المدى: كم تتباعد البيانات؟</h2></div>
+<p class="formula">المدى = أكبر قيمة − أصغر قيمة</p>
+<div class="tiles">
+<div class="tile"><p>١٢٥</p></div><div class="tile"><p>٤٥</p></div><div class="tile"><p>٦٧</p></div><div class="tile rng"><p>١٥٠</p></div><div class="tile"><p>٣٢</p></div><div class="tile"><p>٤٥</p></div><div class="tile rng"><p>١٢</p></div>
+</div>
+<div class="cols">
+<div class="card rng rise" style="--i:0"><p class="num rng">١٥٠ − ١٢ = ١٣٨</p><p>مدى كبير نسبياً، فالبيانات <b>منتشرة ومتباعدة</b>.</p></div>
+<div class="card rng rise" style="--i:1"><h3>تذكّري</h3><p>المدى الكبير: بيانات منتشرة.<br>المدى الصغير: بيانات متجمعة.</p></div>
+</div>
+
+</section>
+<section id="act4" class="act">
+<div class="head"><p class="pill">نشاط ٤ · محاكاة · ٨ دقائق</p><h2>مختبر المقاييس</h2></div>
+<div class="cols">
+<div class="card"><h3>مدخرات العمّال: أنجزي المهام</h3>
+<p>١. غيّري أكبر قيمة (١٥٠) إلى ٣٠٠. ما الذي تغيّر؟</p>
+<p>٢. اجعلي المدى أقل من ٢٠ مع بقاء الوسيط ٤٥.</p>
+<p>٣. اجعلي المدى صفراً.</p>
+<p>٤. اجعلي للبيانات منوالين.</p></div>
+<div class="card"><h3>تحقق (ب): درجات نوف</h3>
+<p class="lead" style="color:#FBFBF8">٩٨، ٨٣، ٧٥، ٧٤، ٧٠، ٨٢، ٩٥، ٨٨</p>
+<p>أوجدي مدى هذه البيانات، ثم اكتبي جملة تصف توزيعها. تحققي من إجابتك في تبويب «درجات نوف».</p></div>
+</div>
+<p class="go"><a href="index.html#lab">افتحي النشاط: مختبر المقاييس</a></p>
+
+</section>
+<section id="weather" class="tint">
+<div class="head"><p class="pill">مثال ٣ · من واقع الحياة · ص ٧٦</p><h2>درجات الحرارة العظمى في إحدى المدن</h2></div>
+<p class="lead">الدرجات بعد ترتيبها (س°):</p>
+<div class="tiles">
+<div class="tile"><p>٣٥</p></div><div class="tile"><p>٣٦</p></div><div class="tile"><p>٣٦</p></div><div class="tile"><p>٣٨</p></div><div class="tile"><p>٤١</p></div><div class="tile"><p>٤٢</p></div>
+</div>
+<div class="cols4">
+<div class="card avg rise" style="--i:0"><h3>المتوسط الحسابي</h3><p>٢٢٨ ÷ ٦</p><p class="num avg">٣٨°س</p></div>
+<div class="card med rise" style="--i:1"><h3>الوسيط</h3><p>(٣٦ + ٣٨) ÷ ٢</p><p class="num med">٣٧°س</p></div>
+<div class="card mod rise" style="--i:2"><h3>المنوال</h3><p>تكرر مرتين</p><p class="num mod">٣٦°س</p></div>
+<div class="card rng rise" style="--i:3"><h3>المدى</h3><p>٤٢ − ٣٥</p><p class="num rng">٧°س</p></div>
+</div>
+
+</section>
+<section id="act5" class="act">
+<div class="head"><p class="pill">نشاط ٥ · جمع بيانات حقيقية · ٨ دقائق</p><h2>بيانات صفّنا: شبر اليد</h2></div>
+<ol class="steps">
+<li>تقيس كل طالبة شبر يدها لأقرب سنتيمتر، وتكتبه على ورقة لاصقة.</li>
+<li>تلصق ورقتها فوق قيمتها على خط الأعداد في السبورة، فيتكوّن تمثيل بالنقاط.</li>
+<li>تحسب كل مجموعة المتوسط والوسيط والمنوال والمدى، وتتحقق في تبويب «بيانات صفّنا».</li>
+<li>ناقشي مجموعتك: أي مقياس يصف شبر الطالبة النموذجية في صفّنا؟ وهل بياناتنا متجمعة أم منتشرة؟</li>
+</ol>
+<p class="go"><a href="index.html#lab">افتحي مختبر المقاييس ← بيانات صفّنا</a></p>
+
+</section>
+<section id="wall" class="act">
+<div class="head"><p class="pill">نشاط رقمي · مطابقة · تثبيت</p><h2>جدار الكلمات</h2></div>
+<p class="lead">اضغطي على المصطلح، ثم على ما يطابقه.</p>
+<div class="cols3">
+<div class="card rise" style="--i:0"><h3>الجولة ١</h3><p>كل مصطلح وتعريفه: الوسيط، والمنوال، والمدى، والمتوسط، ومدى كبير وصغير.</p></div>
+<div class="card rise" style="--i:1"><h3>الجولة ٢</h3><p>للبيانات ٩، ٢، ١٢، ٥، ٢: طابقي كل مقياس بقيمته.</p></div>
+<div class="card rise" style="--i:2"><h3>الجولة ٣</h3><p>للبيانات ٣٥، ٣٦، ٣٦، ٣٨، ٤١، ٤٢: عدد زوجي.</p></div>
+</div>
+<p class="go"><a href="index.html#wall">افتحي النشاط: جدار الكلمات</a></p>
+
+</section>
+<section id="sahara" class="tint">
+<div class="head"><p class="pill">مثال ٤ · من اختبار · ص ٧٧</p><h2>أيّ الجمل تتفق مع بيانات الصحاري؟</h2></div>
+<div class="cols">
+<table>
+<tr><th style="width:55%">الصحراء</th><th>المساحة (كلم²)</th></tr>
+<tr><td>الصحراء الكبرى</td><td>٩١٠٠٠٠٠</td></tr>
+<tr><td>الربع الخالي</td><td>٦٤٠٠٠٠</td></tr>
+<tr><td>فكتوريا العظمى</td><td>٦٤٧٠٠٠</td></tr>
+<tr><td>كالاهاري</td><td>٥٧٦٠٠٠</td></tr>
+<tr><td>شيهواهوا</td><td>٣٦٢٠٠٠</td></tr>
+</table>
+<div class="card">
+<p>أ) تزيد مساحة نصف الصحاري على ٥٧٠٠٠٠ كلم² ← <b>الوسيط</b> ٦٤٠٠٠٠</p>
+<p>ب) المساحة الأكثر شيوعاً ٥٧٠٠٠٠ كلم² ← <b>لا يوجد منوال</b></p>
+<p style="color:#0C8F4F"><b>ج) تتنوع المساحات بصورة كبيرة ← المدى ٨٧٣٨٠٠٠ ✓ الإجابة الصحيحة</b></p>
+<p>د) لو قُسّمت بالتساوي لصارت كل منها ٢٢٠٠٠٠٠ ← <b>المتوسط</b> ٢٢٦٥٠٠٠</p>
+</div>
+</div>
+
+</section>
+<section id="measure">
+<div class="head"><p class="pill">قياس هدف الدرس</p><h2>ثلاثة أنشطة تقيس هدف الدرس</h2></div>
+<div class="cols3">
+<div class="card med rise" style="--i:0"><h3>صمّمي البيانات</h3><p><b>يقيس: الإيجاد</b></p><p>مسألة عكسية لها أكثر من حل، فلا تحلّها الطالبة إلا إذا فهمت معنى كل مقياس.</p></div>
+<div class="card rng rise" style="--i:1"><h3>احكمي بالبيانات</h3><p><b>يقيس: التفسير</b></p><p>قرار في موقف واقعي، تبرّره الطالبة كتابةً بالمقاييس كما في أسئلة «اكتب» و«تبرير».</p></div>
+<div class="card mod rise" style="--i:2"><h3>صيّادة الأخطاء</h3><p><b>يقيس: الإيجاد والتفسير</b></p><p>تحليل حلول خاطئة يستهدف المفاهيم الخاطئة الشائعة، وينمّي مراجعة الطالبة لطريقة تفكيرها.</p></div>
+</div>
+<p>اختاري منها ما يناسب وقت الحصة، أو استخدميها في حصة تالية أو واجباً.</p>
+
+</section>
+<section id="design" class="act">
+<div class="head"><p class="pill">نشاط تقويمي أ · مسألة عكسية · ٧ دقائق</p><h2>صمّمي البيانات</h2></div>
+<div class="cols">
+<ol class="steps">
+<li>اكتبي أعداداً تحقق كل الشروط.</li>
+<li>يتحوّل كل شرط إلى اللون الأخضر عند تحققه.</li>
+<li>بعد أول حل، ابحثي عن حل آخر مختلف (+٥ نقاط).</li>
+<li>ثلاثة تحديات، والثالث يضيف المتوسط الحسابي.</li>
+</ol>
+<div class="card"><h3>التحدي الأول</h3>
+<p class="lead" style="color:#FBFBF8">كوّني ٥ قيم:</p>
+<p>الوسيط = ١٠<br>المنوال = ١٢<br>المدى = ٨</p></div>
+</div>
+<p class="go"><a href="index.html#design">افتحي النشاط: صمّمي البيانات</a></p>
+
+</section>
+<section id="judge" class="act">
+<div class="head"><p class="pill">نشاط تقويمي ب · قرار من الواقع · ٨ دقائق</p><h2>احكمي بالبيانات</h2></div>
+<div class="cols">
+<div class="card"><h3>نقاط فريقين في ٧ جولات</h3>
+<p>الفريق (أ): ٨، ٩، ٩، ١٠، ١١، ٩، ١٠</p>
+<p>الفريق (ب): ٢، ١٤، ٩، ٤، ١٥، ٩، ١٣</p>
+<p class="lead" style="color:#FBFBF8">أي الفريقين يُعتمد عليه في كل جولة؟</p></div>
+<ol class="steps">
+<li>احسبي الوسيط والمنوال والمدى لكل فريق.</li>
+<li>اختاري الفريق والسبب.</li>
+<li>اكتبي مبررك في جملتين، ثم قارنيه بالإجابة النموذجية.</li>
+</ol>
+</div>
+<p class="go"><a href="index.html#judge">افتحي النشاط: احكمي بالبيانات</a></p>
+
+</section>
+<section id="errors" class="act">
+<div class="head"><p class="pill">نشاط تقويمي ج · تحليل أخطاء · ٦ دقائق</p><h2>صيّادة الأخطاء</h2></div>
+<div class="cols">
+<div class="card"><h3>حلّ الطالبة ريم</h3>
+<p>أوجدي الوسيط للبيانات: ٧، ٣، ٩، ٢، ٥</p>
+<p>الخطوة ١: البيانات: ٧، ٣، ٩، ٢، ٥<br>الخطوة ٢: العدد الأوسط هو ٩<br>الخطوة ٣: إذن الوسيط = ٩</p>
+<p class="lead" style="color:#FBFBF8">أين الخطأ؟</p></div>
+<ol class="steps">
+<li>ستة حلول، في كل حل خطوة خاطئة واحدة.</li>
+<li>اضغطي على الخطوة الخاطئة.</li>
+<li>اختاري التصحيح، واقرئي سبب الخطأ.</li>
+</ol>
+</div>
+<p class="go"><a href="index.html#errors">افتحي النشاط: صيّادة الأخطاء</a></p>
+
+</section>
+<section id="act6" class="act">
+<div class="head"><p class="pill">نشاط ٦ · تحدٍّ مؤقت · ٨ دقائق</p><h2>صح أم خطأ؟</h2></div>
+<div class="cols">
+<ol class="steps">
+<li>عشر عبارات، ولكل عبارة ٢٠ ثانية.</li>
+<li>تتفق المجموعة على الإجابة ثم تضغط: صح أو خطأ.</li>
+<li>الإجابة الصحيحة = ٥ نقاط، والأسرع تكسب نقاطاً إضافية.</li>
+<li>بعد كل عبارة: مجموعة واحدة تشرح لماذا.</li>
+</ol>
+<div class="card"><h3>مثال من التحدي</h3>
+<p class="lead" style="color:#FBFBF8">٢، ٣، ٣، ٣، ٤، ٥، ٦، ٧، ١٢</p>
+<p>«الوسيط = ٥». صح أم خطأ؟</p></div>
+</div>
+<p class="go"><a href="index.html#tf">افتحي النشاط: صح أم خطأ؟</a></p>
+
+</section>
+<section id="quiz" class="act">
+<div class="head"><p class="pill">نشاط ٧ · بطاقة الخروج · ٥ دقائق</p><h2>اختبار الخروج</h2></div>
+<p class="lead">تسعة أسئلة، ولكل خيار خاطئ شرح يوضح الخطأ. حاولي حتى تصلي إلى الإجابة الصحيحة.</p>
+<div class="cols3">
+<div class="card rise" style="--i:0"><h3>أجد</h3><p>الوسيط والمنوال والمدى لمجموعة بيانات.</p></div>
+<div class="card rise" style="--i:1"><h3>أفسّر</h3><p>ماذا يعني المدى الكبير أو الصغير؟</p></div>
+<div class="card rise" style="--i:2"><h3>أختار</h3><p>أي مقياس يصف البيانات أفضل وصف؟</p></div>
+</div>
+<div class="row">
+<p class="go"><a href="index.html#quiz">افتحي اختبار الخروج</a></p>
+<p class="go" style="background:#FBFBF8"><a href="index.html#board">لوحة النقاط</a></p>
+</div>
+
+</section>
+<section id="wrap">
+<div class="head"><p class="pill">الخلاصة والواجب</p><h2>ما تعلمناه اليوم</h2></div>
+<div class="cols4">
+<div class="card med rise" style="--i:0"><h3>الوسيط</h3><p>العدد الأوسط بعد الترتيب، أو متوسط العددين الأوسطين.</p></div>
+<div class="card mod rise" style="--i:1"><h3>المنوال</h3><p>الأكثر تكراراً. قد يكون أكثر من منوال، وقد لا يوجد.</p></div>
+<div class="card rng rise" style="--i:2"><h3>المدى</h3><p>أكبر قيمة − أصغر قيمة. يصف تباعد البيانات.</p></div>
+<div class="card avg rise" style="--i:3"><h3>المتوسط</h3><p>مجموع القيم ÷ عددها. يتأثر بالقيم المتطرفة.</p></div>
+</div>
+<div class="card"><h3>الواجب</h3><p>تدرب وحل المسائل: ٦، ٧، ٨، ١٠، ١٤ (ص ٧٨–٧٩)، وتدريب على اختبار: ٢١ (ص ٨٠).</p></div>
+
+</section>
+</div>
+<div id="nav"><button id="prev" type="button" aria-label="السابقة">→</button><span id="cnt"></span><button id="next" type="button" aria-label="التالية">←</button><a href="index.html">الأنشطة</a></div>
+<script>
+{const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+const D='٠١٢٣٤٥٦٧٨٩',A=n=>String(n).replace(/\d/g,d=>D[d]);
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('cnt').textContent=A(i+1)+' / '+A(S.length);history.replaceState(null,'','#'+(i+1))}
+document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx>0?1:-1));x0=null});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);}
+</script></body></html>
