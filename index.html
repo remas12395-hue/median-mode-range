@@ -167,6 +167,22 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
 .ln.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
 .ln.wrong{animation:shake .35s}
 .actsh{margin-top:26px}
+.turn{display:inline-block;margin:0 0 10px;padding:6px 16px;border-radius:99px;background:color-mix(in srgb,var(--sun) 40%,var(--bg));font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 10px;border-radius:99px;margin-inline-start:8px;vertical-align:middle}
+.tag.core{background:var(--band);color:#fff}.tag.extra{background:var(--sun);color:#14213d}.tag.home{background:var(--rng);color:#fff}
+.path{margin:6px 0 0;padding:12px 16px;border-radius:14px;background:var(--soft);font-weight:600}
+.rub{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;display:grid;gap:6px}
+.rub legend{font-weight:700;padding:0 6px}
+.rub label{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600}
+.rub input{width:24px;height:24px;flex:none;accent-color:var(--rng)}
+.rub .key{margin:0;font-size:14px;color:var(--mute)}
+.lvl{margin:0;font-weight:800;color:var(--rng)}
+.txt{width:100%;font-size:17px;font-family:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;margin:6px 0}
+.sizes{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-weight:700}
+.sizes button{min-width:48px;min-height:44px;border-radius:12px;border:2px solid var(--line);font-weight:800}
+.sizes button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.errs{margin:6px 0 0;padding-inline-start:22px}.errs li{margin:4px 0}
+.big2{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:48px;line-height:1.1;margin:0}
 .scroll{overflow-x:auto}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center}}
 @media(max-width:900px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.lab{grid-template-columns:minmax(0,1fr)}}
@@ -200,9 +216,11 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
     <div class="sec">
       <h2>أي مجموعة أنتن؟</h2>
       <div class="groups" id="groups"></div>
+      <div class="sizes" id="sizes"></div>
     </div>
     <div class="sec">
-      <h2>الأنشطة</h2>
+      <h2>أنشطة الحصة</h2>
+      <p class="path"><b>المسار الأساسي (٤٠ دقيقة + ٥ احتياطية):</b> الطابور الحي في الصف ← رتّبي واكتشفي ← مختبر المقاييس مع التفسير المكتوب ← اختبار الخروج الفردي. الأنشطة الإثرائية إن بقي وقت، وأنشطة الواجب في البيت.</p>
       <div class="acts" id="acts"></div>
     </div>
     <div class="sec actsh">
@@ -225,6 +243,7 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
 <main class="view" id="v-sort">
   <div class="head"><div><h2>رتّبي واكتشفي</h2><p id="sTitle"></p></div><div class="note" id="sRound"></div></div>
   <div class="prog"><i id="sProg"></i></div>
+  <div id="sTurn"></div>
   <div class="label"><span>الأصغر</span><span>الأكبر</span></div>
   <div class="slots" id="slots"></div>
   <div class="pool" id="pool"></div>
@@ -239,7 +258,7 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
     <div class="tabs" id="labTabs"><button type="button" data-p="money" class="on">مدخرات العمّال</button><button type="button" data-p="noof">درجات نوف</button><button type="button" data-p="class">بيانات صفّنا</button></div></div>
   <div class="stats" id="stats"></div>
   <div class="lab">
-    <div class="panel"><div class="fig" id="labFig" style="min-height:420px"><svg id="labSvg" role="img" aria-label="تمثيل بالنقاط للبيانات"></svg></div><p class="fb" id="labSay" style="margin-bottom:0"></p></div>
+    <div class="panel"><div class="fig" id="labFig" style="min-height:420px"><svg id="labSvg" role="img" aria-label="تمثيل بالنقاط للبيانات"></svg></div><p class="fb" id="labSay" style="margin-bottom:0"></p><div id="labInterp"></div></div>
     <div class="panel">
       <div id="custom" hidden>
         <label for="labIn" style="font-weight:700">اكتبي قياسات أشبار الصف بالسنتيمتر، وافصلي بينها بفواصل</label>
@@ -264,6 +283,7 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
 
 <main class="view" id="v-tf">
   <div class="tf" id="tfBox">
+    <div id="tfTurn"></div>
     <div class="head"><div><h2>صح أم خطأ؟</h2><p>لديكِ ٢٠ ثانية لكل عبارة. الإجابة الأسرع تكسب نقاطاً إضافية، والإجابة الخاطئة تعرض تلميحاً للنقاش.</p></div><div class="note" id="tfCount"></div></div>
     <div class="prog"><i id="tfProg"></i></div>
     <div class="panel">
@@ -279,7 +299,7 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
 
 <main class="view" id="v-quiz">
   <div style="max-width:780px;margin:auto">
-    <div class="head"><div><h2>اختبار الخروج</h2><p>اختاري الإجابة، واقرئي الشرح بعد كل اختيار.</p></div><div class="note" id="qCount"></div></div>
+    <div class="head"><div><h2>اختبار الخروج</h2><p>اختبار فردي: لكل سؤال محاولتان، وفي النهاية سؤال تفسير مكتوب.</p></div><div class="note" id="qCount"></div></div>
     <div class="prog"><i id="qProg"></i></div>
     <div id="qBox"></div>
   </div>
@@ -324,13 +344,14 @@ const r1=n=>Math.round(n*10)/10;
 const A=n=>String(typeof n==='number'?r1(n):n).replace(/\d/g,d=>DIG[d]).replace('.','٫');
 const L=s=>A(s);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const listAr=a=>a.map(A).join('، ');
 function stats(v){const s=v.slice().sort((a,b)=>a-b),n=s.length;const sum=s.reduce((a,b)=>a+b,0);const med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;const f={};s.forEach(x=>f[x]=(f[x]||0)+1);const mx=Math.max(...Object.values(f));const modes=mx>1?Object.keys(f).filter(k=>f[k]===mx).map(Number):[];return{s,n,mean:sum/n,med,modes,range:s[n-1]-s[0],min:s[0],max:s[n-1],sum}}
 const modeTxt=m=>m.length?m.map(A).join(' و'):'لا يوجد';
 
 /* ---------- state ---------- */
 const GROUPS=[{n:'المجموعة الزرقاء',c:'#1d5fe0'},{n:'المجموعة البرتقالية',c:'#e2620b'},{n:'المجموعة الخضراء',c:'#0c8f4f'},{n:'المجموعة البنفسجية',c:'#8a2be2'}];
-let state={group:null,score:0,done:{},board:[0,0,0,0]};
+let state={group:null,score:0,done:{},board:[0,0,0,0],size:4};
 try{const s=JSON.parse(localStorage.getItem('mmr-v1')||'null');if(s)state=Object.assign(state,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('mmr-v1',JSON.stringify(state))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>state);
@@ -340,6 +361,14 @@ function addPts(p){if(p<=0)return;state.score+=p;save();chip();toast('+'+A(p)+' 
 function finish(id){state.done[id]=true;save()}
 const doneBox=(msg)=>`<div class="done-box"><div class="big">أحسنتنّ!</div><p>${msg}</p><p style="font-weight:700">نقاط ${state.group==null?'مجموعتكن':GROUPS[state.group].n} الآن: ${A(state.score)}. أخبرن المعلمة بها.</p><div class="row" style="justify-content:center"><a class="btn" href="#home" style="display:grid;place-items:center;text-decoration:none">العودة إلى القائمة</a></div></div>`;
 $('#chip').onclick=()=>{location.hash='#home';setTimeout(()=>$('#groups').scrollIntoView({behavior:'smooth'}),50)};
+
+let turnN=0;const TURN=()=>`<p class="turn">الدور الآن: الطالبة رقم ${A(turnN++%(state.size||4)+1)} تجيب، والبقية يتحققن معها.</p>`;
+const RUB=['ذكرتُ قيمة المقياس','فسّرتُ معناه (متقاربة أو متباعدة، أعلى أو أقل)','ربطتُ التفسير بسياق المسألة'];
+const rubricHTML=(id,who)=>`<fieldset class="rub" id="${id}"><legend>${who}</legend>${RUB.map((r,i)=>`<label><input type="checkbox" data-i="${i}">${r}</label>`).join('')}<p class="key">المستوى ١: القيمة فقط · المستوى ٢: القيمة ومعناها · المستوى ٣: القيمة ومعناها وسياقها</p><p class="lvl" id="${id}L">المستوى: ٠ من ٣</p></fieldset>`;
+const rubricLevel=id=>document.querySelectorAll(`#${id} input:checked`).length;
+function rubricBind(id,cb){$('#'+id).onchange=()=>{$('#'+id+'L').textContent=`المستوى: ${A(rubricLevel(id))} من ٣`;cb&&cb()}}
+function copyText(t,fb){const done=()=>{fb.className='fb good';fb.textContent='نُسخت. الصقيها في جدول النتائج.'};const manual=()=>{fb.className='fb';fb.innerHTML='';const ta=document.createElement('textarea');ta.value=t;ta.className='txt';ta.rows=4;fb.append('انسخي النص يدوياً:',ta);ta.focus();ta.select()};
+ try{navigator.clipboard.writeText(t).then(done,manual)}catch(e){manual()}}
 
 /* ---------- dot plot ---------- */
 function niceStep(raw){const m=10**Math.floor(Math.log10(raw));for(const k of[1,2,5,10])if(k*m>=raw)return k*m;return 10*m}
@@ -375,22 +404,25 @@ const ICON={
  quiz:'<rect x="8" y="6" width="48" height="52" rx="8" fill="var(--soft)" stroke="var(--line)" stroke-width="3"/><circle cx="20" cy="22" r="5" fill="var(--rng)"/><rect x="30" y="19" width="18" height="6" rx="3" fill="var(--dot)"/><circle cx="20" cy="40" r="5" fill="var(--bad)"/><rect x="30" y="37" width="18" height="6" rx="3" fill="var(--dot)"/>'
 };
 const ACTS=[
- {id:'cards',n:'بطاقات المفردات',k:'بطاقات تفاعلية · المفهوم',d:'اقلبي البطاقة لتري التعريف والمثال لكل مفردة.'},
- {id:'sort',n:'رتّبي واكتشفي',k:'سحب وإفلات · التطبيق',d:'رتّبي بيانات الكتاب، ثم حدّدي الوسيط والمنوال والمدى.'},
- {id:'lab',n:'مختبر المقاييس',k:'محاكاة · الاستكشاف',d:'حرّكي القيم وراقبي أثرها في المدى والوسيط والمتوسط.'},
- {id:'wall',n:'جدار الكلمات',k:'مطابقة · التثبيت',d:'طابقي كل مصطلح بمعناه وبقيمته في مثال.'},
- {id:'tf',n:'صح أم خطأ؟',k:'تحدٍّ مؤقت · التفسير',d:'عشر عبارات، ٢٠ ثانية لكل عبارة.'},
- {id:'quiz',n:'اختبار الخروج',k:'اختبار بتغذية راجعة · التقويم',d:'تسعة أسئلة مع شرح لكل خيار.'}];
+ {id:'cards',t:'extra',n:'بطاقات المفردات',k:'بطاقات تفاعلية · المفهوم',d:'اقلبي البطاقة لتري التعريف والمثال لكل مفردة.'},
+ {id:'sort',t:'core',n:'رتّبي واكتشفي',k:'سحب وإفلات · التطبيق',d:'رتّبي بيانات الكتاب، ثم حدّدي الوسيط والمنوال والمدى.'},
+ {id:'lab',t:'core',n:'مختبر المقاييس',k:'محاكاة وتفسير مكتوب · الاستكشاف',d:'حرّكي القيم وراقبي أثرها، ثم اكتبي تفسيرك وتقيّمه زميلة.'},
+ {id:'wall',t:'home',n:'جدار الكلمات',k:'مطابقة · التثبيت',d:'طابقي كل مصطلح بمعناه وبقيمته في مثال.'},
+ {id:'tf',t:'extra',n:'صح أم خطأ؟',k:'تحدٍّ مؤقت · التفسير',d:'عشر عبارات، ٢٠ ثانية لكل عبارة.'},
+ {id:'quiz',t:'core',n:'اختبار الخروج',k:'اختبار فردي · التقويم',d:'تسعة أسئلة وسؤال تفسير مكتوب، لكل طالبة وحدها.'}];
 const ACTS2=[
- {id:'design',n:'صمّمي البيانات',k:'مسألة عكسية · الإيجاد',d:'كوّني بيانات لها وسيط ومنوال ومدى محددة.'},
- {id:'judge',n:'احكمي بالبيانات',k:'قرار من الواقع · التفسير',d:'قارني بين فريقين ثم اختاري وبرّري.'},
- {id:'errors',n:'صيّادة الأخطاء',k:'تحليل أخطاء · الإيجاد والتفسير',d:'اكتشفي الخطوة الخاطئة في كل حل وصحّحيها.'}];
-const actCard=a=>`<a class="act" href="#${a.id}" style="text-decoration:none;color:inherit"><svg viewBox="0 0 64 64" aria-hidden="true">${ICON[a.id]}</svg><div><span class="k">${a.k}</span><h3>${a.n}</h3><p>${a.d}</p>${state.done[a.id]?'<span class="ok">✓ مكتمل</span>':''}</div></a>`;
+ {id:'design',t:'extra',n:'صمّمي البيانات',k:'مسألة عكسية · الإيجاد',d:'كوّني بيانات لها وسيط ومنوال ومدى محددة.'},
+ {id:'judge',t:'extra',n:'احكمي بالبيانات',k:'قرار من الواقع · التفسير',d:'قارني بين فريقين ثم اختاري وبرّري كتابةً.'},
+ {id:'errors',t:'home',n:'صيّادة الأخطاء',k:'تحليل أخطاء · الإيجاد والتفسير',d:'اكتشفي الخطوة الخاطئة في كل حل وصحّحيها.'}];
+const TAGN={core:'أساسي',extra:'إثرائي',home:'واجب'};
+const actCard=a=>`<a class="act" href="#${a.id}" style="text-decoration:none;color:inherit"><svg viewBox="0 0 64 64" aria-hidden="true">${ICON[a.id]}</svg><div><span class="k">${a.k}</span><span class="tag ${a.t}">${TAGN[a.t]}</span><h3>${a.n}</h3><p>${a.d}</p>${state.done[a.id]?'<span class="ok">✓ مكتمل</span>':''}</div></a>`;
 function home(){
   $('#groups').innerHTML=GROUPS.map((g,i)=>`<button type="button" class="g ${state.group===i?'sel':''}" data-g="${i}"><i style="background:${g.c}"></i>${g.n}</button>`).join('');
+  $('#sizes').innerHTML='عدد طالبات المجموعة:'+[3,4,5,6].map(n=>`<button type="button" data-sz="${n}" class="${(state.size||4)===n?'sel':''}">${A(n)}</button>`).join('');
   $('#acts2').innerHTML=ACTS2.map(actCard).join('');
-  $('#acts').innerHTML=ACTS.map(a=>`<a class="act" href="#${a.id}" style="text-decoration:none;color:inherit"><svg viewBox="0 0 64 64" aria-hidden="true">${ICON[a.id]}</svg><div><span class="k">${a.k}</span><h3>${a.n}</h3><p>${a.d}</p>${state.done[a.id]?'<span class="ok">✓ مكتمل</span>':''}</div></a>`).join('');
+  $('#acts').innerHTML=ACTS.map(actCard).join('');
 }
+$('#sizes').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;state.size=+b.dataset.sz;save();home()};
 $('#groups').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g;if(state.group!==g){state.group=g;state.score=0;state.done={}}save();chip();home()};
 
 /* ---------- flashcards ---------- */
@@ -421,7 +453,7 @@ const ROUNDS=[
  {t:'سرعات بعض الحيوانات بالكيلومترات لكل ساعة (تحقق ج)',d:[54,72,24,70,87,55,72]}];
 let S;
 function sortStart(i){const d=ROUNDS[i].d;S={i,items:d.map((v,k)=>({id:k,v})),slots:Array(d.length).fill(null),order:shuffle(d.map((_,k)=>k)),phase:'order',tries:0,miss:0,picked:[],st:stats(d)};
- $('#sTitle').textContent=ROUNDS[i].t;$('#sRound').textContent=`الجولة ${A(i+1)} من ${A(ROUNDS.length)}`;$('#sProg').style.width=(i/ROUNDS.length*100)+'%';
+ $('#sTitle').textContent=ROUNDS[i].t;$('#sTurn').innerHTML=TURN();$('#sRound').textContent=`الجولة ${A(i+1)} من ${A(ROUNDS.length)}`;$('#sProg').style.width=(i/ROUNDS.length*100)+'%';
  $('#pool').hidden=false;$('#sAsk').innerHTML='';$('#sFb').textContent='';$('#sFb').className='fb';$('#sCheck').hidden=false;$('#sNext').hidden=true;sortDraw()}
 function sortDraw(){const inS=new Set(S.slots.filter(x=>x!=null));
  $('#slots').innerHTML=S.slots.map((id,k)=>`<div class="slot" data-s="${k}">${id==null?'':`<div class="tile" data-id="${id}">${A(S.items[id].v)}</div>`}</div>`).join('');
@@ -455,12 +487,13 @@ $('#sCheck').onclick=()=>{S.tries++;const sorted=S.st.s;let bad=0;
  addPts(S.tries===1?10:S.tries===2?6:3);$('#pool').hidden=true;fb.className='fb good';fb.textContent='ترتيب صحيح!';$('#sCheck').hidden=true;S.phase='med';S.miss=0;
  $('#sAsk').innerHTML=`<p class="ask">${S.slots.length%2?'اضغطي على الوسيط.':'اضغطي على العددين الأوسطين.'}</p>`}
 function askMode(){S.phase='mod';$('#sAsk').innerHTML='<p class="ask">اضغطي على المنوال.</p>';$('#sFb').textContent='';$('#sFb').className='fb'}
-function askRange(){S.phase='rng';const st=S.st;const opts=shuffle([...new Set([st.range,st.max,st.max+st.min,st.max-st.s[1]])]);
- $('#sAsk').innerHTML=`<p class="ask">كم المدى؟</p><div class="opts">${opts.map(o=>`<button class="opt" type="button" data-v="${o}">${A(o)}</button>`).join('')}</div>`;$('#sFb').textContent='';$('#sFb').className='fb';
+function askRange(){S.phase='rng';S.rmiss=0;const st=S.st;const opts=shuffle([...new Set([st.range,st.max,st.max+st.min,st.max-st.s[1]])]);
+ $('#sAsk').innerHTML=`<p class="ask">كم المدى؟ (محاولتان)</p><div class="opts">${opts.map(o=>`<button class="opt" type="button" data-v="${o}">${A(o)}</button>`).join('')}</div>`;$('#sFb').textContent='';$('#sFb').className='fb';
+ const done=(pts,pre)=>{$('#sAsk').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===st.range)x.classList.add('right')});const ts=document.querySelectorAll('#slots .tile');ts[0].classList.add('rng');ts[ts.length-1].classList.add('rng');const fb=$('#sFb');fb.className=pts?'fb good':'fb bad';fb.textContent=`${pre}المدى = ${A(st.max)} − ${A(st.min)} = ${A(st.range)}.`;addPts(pts);S.phase='end';
+   if(S.i<ROUNDS.length-1)$('#sNext').hidden=false;else{finish('sort');$('#sProg').style.width='100%';setTimeout(()=>{$('#sAsk').innerHTML=doneBox('رتّبتنّ أربع مجموعات بيانات ووجدتنّ مقاييسها.')},1600)}};
  $('#sAsk').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const v=+b.dataset.v,fb=$('#sFb');
-  if(v===st.range){b.classList.add('right');$('#sAsk').querySelectorAll('.opt').forEach(x=>x.disabled=true);const ts=document.querySelectorAll('#slots .tile');ts[0].classList.add('rng');ts[ts.length-1].classList.add('rng');fb.className='fb good';fb.textContent=`صحيح! المدى = ${A(st.max)} − ${A(st.min)} = ${A(st.range)}.`;addPts(S.miss?2:5);S.phase='end';
-   if(S.i<ROUNDS.length-1)$('#sNext').hidden=false;else{finish('sort');$('#sProg').style.width='100%';setTimeout(()=>{$('#sAsk').innerHTML=doneBox('رتّبتنّ أربع مجموعات بيانات ووجدتنّ مقاييسها.')},1200)}}
-  else{S.miss++;b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent=v===st.max?'هذه أكبر قيمة فقط. المدى يحتاج إلى طرفي البيانات معاً.':v===st.max+st.min?'استخدمتِ طرفي البيانات، لكن بعملية لا تعطي المسافة بينهما.':'العملية صحيحة، لكن هل العدد الذي طرحتِه هو أصغر قيمة في البيانات فعلاً؟'}}}
+  if(v===st.range){done(S.rmiss?2:5,'صحيح! ')}
+  else{S.rmiss++;b.classList.add('no');b.disabled=true;if(S.rmiss>=2){done(0,'انتهت المحاولتان. ');return}fb.className='fb bad';fb.textContent=(v===st.max?'هذه أكبر قيمة فقط. المدى يحتاج إلى طرفي البيانات معاً.':v===st.max+st.min?'استخدمتِ طرفي البيانات، لكن بعملية لا تعطي المسافة بينهما.':'العملية صحيحة، لكن هل العدد الذي طرحتِه هو أصغر قيمة في البيانات فعلاً؟')+' لديكِ محاولة أخرى.'}}}
 $('#sNext').onclick=()=>sortStart(S.i+1);
 
 /* ---------- lab ---------- */
@@ -477,7 +510,7 @@ const PRE={money:{d:[125,45,67,150,32,45,12],lo:0,hi:300,u:'ريال',lbl:'عا�
  class:{d:[],lo:0,hi:30,u:'سم',lbl:'طالبة',tasks:[{t:'ما شبر الطالبة «النموذجية» في صفّنا؟ ناقشي مجموعتك: الوسيط أم المنوال أم المتوسط؟',ok:()=>false},{t:'هل بياناتنا متجمعة أم منتشرة؟ انظري إلى المدى.',ok:()=>false}]}};
 let LB={p:'money',v:[],lo:0,hi:300,got:{}};
 function parseNums(t){return t.replace(/[٠-٩]/g,d=>DIG.indexOf(d)).replace(/٫/g,'.').split(/[^0-9.]+/).filter(Boolean).map(Number).filter(n=>!isNaN(n)).slice(0,40)}
-function labSet(p){LB.p=p;const P=PRE[p];document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#custom').hidden=p!=='class';
+function labSet(p){LB.p=p;labInterpReset();const P=PRE[p];document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('#custom').hidden=p!=='class';
  if(p==='class'){LB.v=parseNums($('#labIn').value);const s=LB.v.length?stats(LB.v):{min:0,max:30};const pad=Math.max(1,Math.ceil((s.max-s.min)*.15));LB.lo=Math.max(0,Math.floor(s.min-pad));LB.hi=Math.ceil(s.max+pad)}
  else{LB.v=P.d.slice();LB.lo=P.lo;LB.hi=P.hi}
  labSliders();labUpdate()}
@@ -489,8 +522,11 @@ function labUpdate(){const P=PRE[LB.p];if(LB.v.length<2){$('#stats').innerHTML='
  $('#stats').innerHTML=[['الوسيط','--med',A(s.med)],['المنوال','--mod',modeTxt(s.modes)],['المدى','--rng',A(s.range)],['المتوسط الحسابي','--avg',A(s.mean)]].map(x=>`<div class="st" style="--c:var(${x[1]})"><span>${x[0]}</span><b>${x[2]}</b></div>`).join('');
  plot($('#labSvg'),LB.v,LB.lo,LB.hi);
  const spread=s.range/(s.max||1);$('#labSay').textContent=`المدى ${A(s.range)} ${P.u}: ${s.range===0?'كل القيم متساوية.':spread<=.3?'البيانات متجمعة ومتقاربة.':'البيانات منتشرة ومتباعدة.'}`;
- $('#tasks').innerHTML=P.tasks.map((t,k)=>{const key=LB.p+k;const ok=t.ok(s);if(ok&&!LB.got[key]){LB.got[key]=t.say(s);addPts(5);if(Object.keys(LB.got).length>=6)finish('lab')}
+ $('#tasks').innerHTML=P.tasks.map((t,k)=>{const key=LB.p+k;const ok=t.ok(s);if(ok&&!LB.got[key]){LB.got[key]=t.say(s);addPts(5);if(Object.keys(LB.got).filter(k=>k[0]!=='w').length>=6)finish('lab')}
   return `<li class="${LB.got[key]?'done':''}"><i>${LB.got[key]?'✓':A(k+1)}</i><div>${t.t}${LB.got[key]?`<small>${LB.got[key]}</small>`:''}</div></li>`}).join('')}
+function labInterpReset(){$('#labInterp').innerHTML=`<label for="labTxt" class="ask" style="display:block;margin-bottom:0">فسّري: اكتبي جملة تصف هذه البيانات</label><textarea id="labTxt" class="txt" rows="2" placeholder="المدى ___، وهذا يعني أن البيانات ___ لأن ___"></textarea>${rubricHTML('labR','تقييم زميلة: تضع علامة على ما تحقق في الجملة')}<div class="fb" id="labWf"></div>`;
+ const chk=()=>{const key='w'+LB.p,f=$('#labWf');if(rubricLevel('labR')===3&&$('#labTxt').value.trim().length>=20&&!LB.got[key]){LB.got[key]='w';addPts(3);f.className='fb good';f.textContent='تفسير كامل في المستوى ٣!'}};
+ rubricBind('labR',chk);$('#labTxt').oninput=chk}
 const labSvg=$('#labSvg');const labRO=new ResizeObserver(()=>{if(LB.v.length>1)plot(labSvg,LB.v,LB.lo,LB.hi)});labRO.observe(labSvg);
 $('#labTabs').onclick=e=>{const b=e.target.closest('button');if(b)labSet(b.dataset.p)};
 $('#labReset').onclick=()=>labSet(LB.p);$('#labGo').onclick=()=>labSet('class');
@@ -505,7 +541,7 @@ const WHN={'الوسيط':'رتّبي البيانات أولاً، ثم ابح�
 const PAIRC=['var(--med)','var(--mod)','var(--rng)','var(--avg)','var(--band)','#c2185b','#00838f'];
 let WL;
 function wallStart(r){WL={r,sel:null,left:WALL[r].p.length,miss:0};const R=WALL[r];
- $('#wRound').textContent=`الجولة ${A(r+1)} من ${A(WALL.length)}`;$('#wData').innerHTML=R.data?`<div class="dataline">البيانات: ${R.data}</div>`:'';
+ $('#wRound').textContent=`الجولة ${A(r+1)} من ${A(WALL.length)}`;$('#wData').innerHTML=TURN()+(R.data?`<div class="dataline">البيانات: ${R.data}</div>`:'');
  $('#wTerms').innerHTML=R.p.map((x,i)=>`<button type="button" class="w term" data-i="${i}">${x[0]}</button>`).join('');
  $('#wDefs').innerHTML=shuffle(R.p.map((x,i)=>i)).map(i=>`<button type="button" class="w def" data-i="${i}">${R.p[i][1]}</button>`).join('');
  $('#wFb').textContent=R.data?'احسبي كل مقياس للبيانات أعلاه، ثم طابقيه بقيمته.':'';$('#wFb').className='fb';$('#wNext').hidden=true}
@@ -532,7 +568,7 @@ const TF=[
  {c:'عبارة عامة',d:null,s:'الوسيط دائماً إحدى قيم البيانات',a:false,h:'فكّري في بيانات عددها زوجي: كيف نحسب الوسيط حينها؟ وهل الناتج دائماً من البيانات؟',x:'إذا كان عدد البيانات زوجياً فقد لا يكون الوسيط منها، مثل ٧ في: ٢، ٤، ٦، ٨، ١١، ١٢.'},
  {c:'عبارة عامة',d:null,s:'يمكن أن يكون لمجموعة البيانات أكثر من منوال',a:true,h:'ماذا لو تكررت قيمتان مختلفتان العدد نفسه من المرات، وأكثر من بقية القيم؟',x:'مثل: ١٢، ٢٣، ٢٨، ٢٨، ٣٢، ٤٦، ٤٦، لها منوالان ٢٨ و٤٦.'}];
 const SEC=20;let T={i:0,ok:0,timer:null,left:SEC,live:false};
-function tfShow(){const q=TF[T.i];$('#tfCount').textContent=`العبارة ${A(T.i+1)} من ${A(TF.length)}`;$('#tfProg').style.width=(T.i/TF.length*100)+'%';
+function tfShow(){const q=TF[T.i];$('#tfTurn').innerHTML=TURN();$('#tfCount').textContent=`العبارة ${A(T.i+1)} من ${A(TF.length)}`;$('#tfProg').style.width=(T.i/TF.length*100)+'%';
  $('#tfCtx').textContent=q.c;$('#tfData').innerHTML=q.d?`<div class="dataline">${listAr(q.d)}</div>`:'';$('#tfStmt').textContent=q.s;
  $('#tfDone')?.remove();$('#tfFb').textContent='';$('#tfFb').className='fb';$('#tfT').disabled=$('#tfF').disabled=false;$('#tfNext').hidden=true;$('#tfStart').hidden=true;
  T.left=SEC;T.live=true;tick();clearInterval(T.timer);T.timer=setInterval(()=>{T.left-=.25;if(T.left<=0){T.left=0;tfAnswer(null)}tick()},250)}
@@ -558,14 +594,36 @@ const QZ=[
  {q:'أي المقاييس أفضل لوصف مركز البيانات: ٣، ٧، ٤، ٢، ٧؟',o:['الوسيط','المنوال','المدى','لا فرق بينها'],f:['صحيح! الوسيط ٤ قريب من المتوسط ٤٫٦ ويقع في مركز البيانات.','احسبي المنوال وانظري أين يقع: هل هو في وسط البيانات أم عند أحد طرفيها؟','المدى يصف تباعد البيانات لا مركزها، والسؤال عن مقياس يصف المركز.','احسبي المقاييس وقارني نتائجها: هل هي متساوية فعلاً؟']},
  {q:'البيانات: ١٠، ١٢، ١٣، ١٥، ١٥. أضفنا إليها القيمة ٦٠. أي المقاييس تغيّر أكثر؟',o:['المدى','الوسيط','المنوال','لم يتغير شيء'],f:['صحيح! المدى زاد من ٥ إلى ٥٠، لأن ٦٠ صارت أكبر قيمة.','احسبي الوسيط قبل الإضافة وبعدها: كم تغيّر؟ ثم قارني ذلك بتغيّر المقاييس الأخرى.','هل غيّرت القيمة ٦٠ عدد مرات تكرار أي قيمة في البيانات؟','القيمة ٦٠ بعيدة جداً عن بقية البيانات. احسبي المقاييس بعد إضافتها وقارنيها بما قبلها.']},
  {q:'المتوسط الحسابي للأعداد: ١٠، ١٢، ١٤، ؟ يساوي ١٣. ما العدد المفقود؟',o:['١٦','١٣','١٢','٥٢'],f:['صحيح! المجموع = ١٣ × ٤ = ٥٢، و٥٢ − ٣٦ = ١٦.','لو كان العدد المفقود ١٣، هل سيكون المتوسط ١٣ فعلاً؟ تحققي بالحساب.','١٢ في منتصف الأعداد المعطاة، لكن السؤال عن المتوسط لا عن الوسيط. ما المجموع الذي يجب أن تصل إليه الأعداد الأربعة؟','هذا يصلح أن يكون مجموع الأعداد الأربعة كلها، لا العدد المفقود وحده. ماذا بقي أن تفعلي؟']}];
-let Q={i:0,first:0,tried:false};
-function qShow(){const q=QZ[Q.i];Q.tried=false;$('#qCount').textContent=`السؤال ${A(Q.i+1)} من ${A(QZ.length)}`;$('#qProg').style.width=(Q.i/QZ.length*100)+'%';
+const QE=[[null,'عدم ترتيب البيانات','الخلط بين الوسيط والمتوسط','الخلط بين الوسيط والمدى'],[null,'الوسيط في العدد الزوجي','الوسيط في العدد الزوجي','الوسيط في العدد الزوجي'],[null,'إغفال المنوال الثاني','إغفال المنوال الثاني','معنى «لا يوجد منوال»'],[null,'المدى = أكبر قيمة','عملية المدى','تحديد أصغر قيمة'],[null,'كتابة المنوال صفراً','الخلط بين المنوال وأكبر قيمة','الخلط بين المنوال والوسيط'],[null,'تفسير المدى','تفسير المدى','تفسير المدى'],[null,'اختيار المقياس المناسب','الخلط بين المركز والتباعد','اختيار المقياس المناسب'],[null,'أثر القيمة المتطرفة','أثر القيمة المتطرفة','أثر القيمة المتطرفة'],[null,'إيجاد قيمة مفقودة من المتوسط','الخلط بين الوسيط والمتوسط','إيجاد قيمة مفقودة من المتوسط']];
+const TIP={'عدم ترتيب البيانات':'رتّبي البيانات دائماً قبل البحث عن الوسيط.','الخلط بين الوسيط والمتوسط':'الوسيط موقع بعد الترتيب، والمتوسط مجموع ÷ عدد.','الخلط بين الوسيط والمدى':'المدى يصف التباعد، والوسيط يصف المركز.','الوسيط في العدد الزوجي':'في العدد الزوجي يشارك العددان الأوسطان في الوسيط.','إغفال المنوال الثاني':'قد يكون للبيانات أكثر من منوال.','معنى «لا يوجد منوال»':'نقول «لا يوجد منوال» فقط عندما لا تتكرر أي قيمة.','المدى = أكبر قيمة':'المدى يحتاج إلى أكبر قيمة وأصغر قيمة معاً.','عملية المدى':'المدى فرق بين الطرفين، لا مجموعهما.','تحديد أصغر قيمة':'حدّدي أصغر قيمة بعد ترتيب البيانات.','كتابة المنوال صفراً':'إذا لم تتكرر أي قيمة لا نكتب صفراً.','الخلط بين المنوال وأكبر قيمة':'المنوال هو الأكثر تكراراً، لا الأكبر.','الخلط بين المنوال والوسيط':'المنوال يتعلق بالتكرار، والوسيط بالموقع.','تفسير المدى':'راجعي ما يدل عليه المدى الكبير والمدى الصغير.','اختيار المقياس المناسب':'اختاري المقياس الذي يقع في مركز البيانات.','الخلط بين المركز والتباعد':'المدى لا يصف مركز البيانات.','أثر القيمة المتطرفة':'القيمة البعيدة تغيّر المدى والمتوسط أكثر من الوسيط.','إيجاد قيمة مفقودة من المتوسط':'ابدئي بالمجموع: المتوسط × عدد القيم.'};
+const QW={q:'درجات طالبات فصل في اختبار من ٢٠: ١٢، ١٤، ١٥، ١٥، ١٦، ١٨. مدى الدرجات = ٦. اكتبي جملة تفسّرين فيها معنى هذا المدى.',ph:'المدى ___، وهذا يعني أن الدرجات ___ لأن ___'};
+let RESULTS=[];try{RESULTS=JSON.parse(localStorage.getItem('mmr-results')||'[]')}catch(e){}
+const saveRes=()=>{try{localStorage.setItem('mmr-results',JSON.stringify(RESULTS))}catch(e){}};
+let Q={name:'',i:0,first:0,miss:0,fe:null,log:[]};
+function qStart(){$('#qCount').textContent='';$('#qProg').style.width='0%';
+ $('#qBox').innerHTML=`<div class="panel"><p class="ask" style="margin-top:0">تجيب كل طالبة وحدها، ثم تعطي الجهاز للتالية.</p><label for="qName" style="font-weight:700">اكتبي اسمك</label><input id="qName" class="txt" type="text" autocomplete="off" maxlength="40"><p class="note" style="font-size:15px">لكل سؤال محاولتان. بعدهما يظهر الحل ولا تُحتسب الإجابة. نتيجتك لكِ وحدك ولا تُضاف إلى نقاط المجموعة.</p><div class="row"><button class="btn" id="qGo" type="button">ابدئي الاختبار</button>${RESULTS.length?`<button class="btn alt" id="qAll" type="button">نسخ نتائج هذا الجهاز (${A(RESULTS.length)})</button>`:''}</div><div class="fb" id="qSf"></div></div>`;
+ $('#qGo').onclick=()=>{const n=$('#qName').value.trim();if(!n){const f=$('#qSf');f.className='fb bad';f.textContent='اكتبي اسمك أولاً.';return}Q={name:n,i:0,first:0,miss:0,fe:null,log:[]};qShow()};
+ if($('#qAll'))$('#qAll').onclick=()=>copyText(RESULTS.map(r=>r.line).join('\n'),$('#qSf'))}
+function qShow(){const q=QZ[Q.i];Q.miss=0;Q.fe=null;$('#qCount').textContent=`${Q.name} · السؤال ${A(Q.i+1)} من ${A(QZ.length+1)}`;$('#qProg').style.width=(Q.i/(QZ.length+1)*100)+'%';
  const order=shuffle(q.o.map((_,k)=>k));
- $('#qBox').innerHTML=`<div class="panel"><p class="stmt" style="font-size:clamp(22px,3vw,28px);margin:0 0 14px">${q.q}</p><div class="opts">${order.map(k=>`<button type="button" class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div></div><div class="fb" id="qFb"></div><div class="row" style="margin-top:12px"><button class="btn" id="qNext" type="button" hidden>${Q.i<QZ.length-1?'السؤال التالي':'النتيجة'}</button></div>`;
+ $('#qBox').innerHTML=`<div class="panel"><p class="stmt" style="font-size:clamp(22px,3vw,28px);margin:0 0 14px">${q.q}</p><div class="opts">${order.map(k=>`<button type="button" class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div></div><div class="fb" id="qFb"></div><div class="row" style="margin-top:12px"><button class="btn" id="qNext" type="button" hidden>السؤال التالي</button></div>`;
+ const end=(msg,cls)=>{$('#qBox').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('right')});const fb=$('#qFb');fb.className=cls;fb.textContent=msg;Q.log.push({n:Q.i+1,ok:Q.miss===0,e:Q.fe});if(Q.miss===0)Q.first++;$('#qNext').hidden=false};
  $('#qBox').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.k,fb=$('#qFb');
-  if(k===0){b.classList.add('right');$('#qBox').querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.className='fb good';fb.textContent=q.f[0];if(!Q.tried){Q.first++;addPts(10)}$('#qNext').hidden=false}
-  else{Q.tried=true;b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent=q.f[k]+' حاولي مرة أخرى.'}};
- $('#qNext').onclick=()=>{if(Q.i<QZ.length-1){Q.i++;qShow()}else{finish('quiz');$('#qProg').style.width='100%';$('#qCount').textContent='';$('#qBox').innerHTML=doneBox(`أجبتنّ عن ${A(Q.first)} من ${A(QZ.length)} أسئلة إجابة صحيحة من المحاولة الأولى.`)}}}
+  if(k===0){end(q.f[0],'fb good');return}
+  Q.miss++;if(!Q.fe)Q.fe=QE[Q.i][k];b.classList.add('no');b.disabled=true;
+  if(Q.miss>=2){end('انتهت المحاولتان. '+q.f[0].replace(/^صحيح! /,''),'fb bad');return}
+  fb.className='fb bad';fb.textContent=q.f[k]+' لديكِ محاولة أخرى.'};
+ $('#qNext').onclick=()=>{if(Q.i<QZ.length-1){Q.i++;qShow()}else qWritten()}}
+function qWritten(){$('#qCount').textContent=`${Q.name} · السؤال ${A(QZ.length+1)} من ${A(QZ.length+1)}`;$('#qProg').style.width=(QZ.length/(QZ.length+1)*100)+'%';
+ $('#qBox').innerHTML=`<div class="panel"><p class="stmt" style="font-size:clamp(22px,3vw,28px);margin:0 0 10px">${QW.q}</p><textarea id="qTxt" class="txt" rows="3" placeholder="${QW.ph}"></textarea>${rubricHTML('qR','قيّمي جملتك بصدق')}<div class="row"><button class="btn" id="qEnd" type="button" disabled>أنهي الاختبار</button></div></div>`;
+ $('#qTxt').oninput=()=>{$('#qEnd').disabled=$('#qTxt').value.trim().length<10};rubricBind('qR');
+ $('#qEnd').onclick=qSummary}
+function qSummary(){const lvl=rubricLevel('qR'),txt=$('#qTxt').value.trim().replace(/\s+/g,' ');const wrong=Q.log.filter(x=>!x.ok);
+ const cats=[...new Set(wrong.map(x=>x.e).filter(Boolean))];
+ const line=`الاسم: ${Q.name} | الصحيح من أول محاولة: ${A(Q.first)} من ${A(QZ.length)} | التفسير المكتوب: ${A(lvl)} من ٣ | الأخطاء: ${wrong.length?wrong.map(x=>`${x.e||'—'} (س${A(x.n)})`).join('، '):'لا يوجد'} | التفسير: «${txt}»`;
+ RESULTS.push({line});saveRes();finish('quiz');$('#qProg').style.width='100%';$('#qCount').textContent='';
+ $('#qBox').innerHTML=`<div class="done-box" style="text-align:start"><p class="big2">${esc(Q.name)}</p><p style="font-weight:700">الإجابات الصحيحة من أول محاولة: ${A(Q.first)} من ${A(QZ.length)} · التفسير المكتوب: المستوى ${A(lvl)} من ٣</p>${cats.length?`<p style="font-weight:700;margin-bottom:0">ما تحتاجين مراجعته:</p><ul class="errs">${cats.map(c=>`<li><b>${c}</b>: ${TIP[c]||''} (الأسئلة: ${wrong.filter(x=>x.e===c).map(x=>A(x.n)).join('، ')})</li>`).join('')}</ul>`:'<p>أحسنتِ! لا أخطاء من أول محاولة.</p>'}<div class="row" style="margin-top:12px"><button class="btn" id="qCopy" type="button">نسخ نتيجتي</button><button class="btn alt" id="qNew" type="button">طالبة جديدة</button></div><div class="fb" id="qCf"></div></div>`;
+ $('#qCopy').onclick=()=>copyText(line,$('#qCf'));$('#qNew').onclick=qStart}
 
 /* ---------- design (inverse problems) ---------- */
 const LBL={med:'الوسيط',mode:'المنوال',range:'المدى',mean:'المتوسط الحسابي'};
@@ -578,7 +636,7 @@ const okC=(k,v,s)=>k==='med'?s.med===v:k==='mode'?(s.modes.length===1&&s.modes[0
 let D={r:0,sols:[]};
 function desStart(r){D={r,sols:[]};const R=DES[r];
  $('#dCount').textContent=`التحدي ${A(r+1)} من ${A(DES.length)}`;$('#dProg').style.width=(r/DES.length*100)+'%';
- $('#dBox').innerHTML=`<div class="panel"><p class="ask" style="margin-top:0">كوّني ${A(R.n)} قيم تحقق الشروط الآتية:</p><ul class="cons" id="dCons"></ul><div class="nums" id="dNums">${Array.from({length:R.n},(_,i)=>`<input type="text" inputmode="numeric" id="dn${i}" aria-label="القيمة ${A(i+1)}" autocomplete="off">`).join('')}</div><div class="sols" id="dSols"></div></div><div class="fb" id="dFb"></div><div class="row" style="margin-top:12px"><button class="btn alt" id="dHint" type="button">تلميح</button><button class="btn" id="dNext" type="button" hidden>${r<DES.length-1?'التحدي التالي':'إنهاء النشاط'}</button></div>`;
+ $('#dBox').innerHTML=TURN()+`<div class="panel"><p class="ask" style="margin-top:0">كوّني ${A(R.n)} قيم تحقق الشروط الآتية:</p><ul class="cons" id="dCons"></ul><div class="nums" id="dNums">${Array.from({length:R.n},(_,i)=>`<input type="text" inputmode="numeric" id="dn${i}" aria-label="القيمة ${A(i+1)}" autocomplete="off">`).join('')}</div><div class="sols" id="dSols"></div></div><div class="fb" id="dFb"></div><div class="row" style="margin-top:12px"><button class="btn alt" id="dHint" type="button">تلميح</button><button class="btn" id="dNext" type="button" hidden>${r<DES.length-1?'التحدي التالي':'إنهاء النشاط'}</button></div>`;
  desCheck();
  $('#dNums').oninput=desCheck;
  $('#dHint').onclick=()=>{const f=$('#dFb');f.className='fb';f.textContent='تلميح: '+R.h};
@@ -612,7 +670,7 @@ const JG=[
 let J={r:0,bad:{},qmiss:0};
 function jStart(r){J={r,bad:{},qmiss:0};const R=JG[r];
  $('#jCount').textContent=`الموقف ${A(r+1)} من ${A(JG.length)}`;$('#jProg').style.width=(r/JG.length*100)+'%';
- $('#jBox').innerHTML=`<div class="panel"><p class="ask" style="margin-top:0">${R.ctx}</p>${R.teams.map(t=>`<p style="margin:6px 0 0;font-weight:700">${t.n}</p><div class="dataline" style="margin-bottom:4px">${listAr(t.d)}</div>`).join('')}
+ $('#jBox').innerHTML=TURN()+`<div class="panel"><p class="ask" style="margin-top:0">${R.ctx}</p>${R.teams.map(t=>`<p style="margin:6px 0 0;font-weight:700">${t.n}</p><div class="dataline" style="margin-bottom:4px">${listAr(t.d)}</div>`).join('')}
   <div class="scroll"><table class="jtab"><tr><th></th><th>الوسيط</th><th>المنوال</th><th>المدى</th></tr>${R.teams.map((t,ti)=>`<tr><td><b>${t.n}</b></td>${['med','mode','range'].map(k=>`<td><input type="text" inputmode="numeric" id="j${ti}${k}" aria-label="${LBL[k]} ${t.n}" autocomplete="off"></td>`).join('')}</tr>`).join('')}</table></div>
   <div class="row"><button class="btn" id="jCheck" type="button">تحقّقي من الحساب</button></div></div><div class="fb" id="jFb"></div><div id="jQ"></div>`;
  $('#jCheck').onclick=jCheck}
@@ -624,11 +682,13 @@ function jCheck(){const R=JG[J.r];let all=true,wrong=0;
  const order=shuffle(R.ch.map((_,k)=>k));
  $('#jQ').innerHTML=`<div class="panel" style="margin-top:12px"><p class="ask" style="margin-top:0">${R.q}</p><div class="opts" id="jOpts">${order.map(k=>`<button type="button" class="opt" data-k="${k}">${R.ch[k].t}</button>`).join('')}</div><div class="fb" id="jQf"></div><div id="jW"></div></div>`;
  $('#jOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const c=R.ch[+b.dataset.k],qf=$('#jQf');
-  if(c.ok){b.classList.add('right');$('#jOpts').querySelectorAll('.opt').forEach(x=>x.disabled=true);qf.className='fb good';qf.textContent=c.f;addPts(J.qmiss?4:10);
-   $('#jW').innerHTML=`<label for="jTxt" class="ask" style="display:block">اكتبن مبرركنّ في جملتين:</label><textarea id="jTxt" placeholder="أختار ... لأن ..."></textarea><div class="row" style="margin-top:10px"><button class="btn alt" id="jModel" type="button">قارنّ بإجابة نموذجية</button><button class="btn" id="jNext" type="button">${J.r<JG.length-1?'الموقف التالي':'إنهاء النشاط'}</button></div><div class="fb" id="jM"></div>`;
-   $('#jModel').onclick=()=>{const m=$('#jM');m.className='fb good';m.textContent='إجابة نموذجية: '+R.model};
-   $('#jNext').onclick=()=>{if(J.r<JG.length-1)jStart(J.r+1);else{finish('judge');$('#jProg').style.width='100%';$('#jCount').textContent='';$('#jBox').innerHTML=doneBox('فسّرتنّ المقاييس واتخذتنّ قرارات مبرّرة بالبيانات.')}}}
-  else{J.qmiss++;b.classList.add('no');b.disabled=true;qf.className='fb bad';qf.textContent=c.f}}}
+  if(c.ok){b.classList.add('right');jWrite(R,c.f,J.qmiss?4:10,'fb good')}
+  else{J.qmiss++;b.classList.add('no');b.disabled=true;if(J.qmiss>=2){const ok=R.ch.find(x=>x.ok);$('#jOpts').querySelectorAll('.opt').forEach(x=>{if(R.ch[+x.dataset.k].ok)x.classList.add('right')});jWrite(R,'انتهت المحاولتان. '+ok.f.replace(/^صحيح! /,''),0,'fb bad');return}qf.className='fb bad';qf.textContent=c.f+' لديكِ محاولة أخرى.'}}}
+function jWrite(R,msg,pts,cls){$('#jOpts').querySelectorAll('.opt').forEach(x=>x.disabled=true);const qf=$('#jQf');qf.className=cls;qf.textContent=msg;addPts(pts);
+ $('#jW').innerHTML=`<label for="jTxt" class="ask" style="display:block">اكتبي مبرّر القرار بنفسك:</label><textarea id="jTxt" class="txt" rows="3" placeholder="أختار ___ لأن ___ يساوي ___، وهذا يعني أن ___"></textarea>${rubricHTML('jR','تقييم ذاتي: ضعي علامة على ما تحقق في مبررك')}<div class="row" style="margin-top:10px"><button class="btn alt" id="jModel" type="button" disabled>قارني بإجابة نموذجية</button><button class="btn" id="jNext" type="button">${J.r<JG.length-1?'الموقف التالي':'إنهاء النشاط'}</button></div><div class="fb" id="jM"></div>`;
+ const en=()=>{$('#jModel').disabled=$('#jTxt').value.trim().length<15};$('#jTxt').oninput=en;rubricBind('jR');
+ $('#jModel').onclick=()=>{const m=$('#jM');m.className='fb good';m.textContent='إجابة نموذجية: '+R.model+` (مستواكِ في المعيار: ${A(rubricLevel('jR'))} من ٣)`};
+ $('#jNext').onclick=()=>{if(J.r<JG.length-1)jStart(J.r+1);else{finish('judge');$('#jProg').style.width='100%';$('#jCount').textContent='';$('#jBox').innerHTML=doneBox('فسّرتنّ المقاييس واتخذتنّ قرارات مبرّرة بالبيانات.')}}}
 
 /* ---------- error hunting ---------- */
 const ER=[
@@ -641,13 +701,13 @@ const ER=[
 let E={i:0,phase:'find',miss:0,fmiss:0,found:0};
 function eStart(i){if(i===0)E.found=0;E={i,phase:'find',miss:0,fmiss:0,found:E.found};const q=ER[i];
  $('#eCount').textContent=`الحل ${A(i+1)} من ${A(ER.length)}`;$('#eProg').style.width=(i/ER.length*100)+'%';
- $('#eBox').innerHTML=`<div class="panel"><p class="ask" style="margin-top:0">${q.t}</p><p class="note" style="font-size:15px;margin:0">حلّ الطالبة ريم:</p><div class="sol" id="eSol">${q.L.map((l,k)=>`<button type="button" class="ln" data-k="${k}"><b>الخطوة ${A(k+1)}</b>${l}</button>`).join('')}</div><div id="eFix"></div></div><div class="fb" id="eFb"></div><div class="row" style="margin-top:12px"><button class="btn" id="eNext" type="button" hidden>${i<ER.length-1?'الحل التالي':'النتيجة'}</button></div>`;
+ $('#eBox').innerHTML=TURN()+`<div class="panel"><p class="ask" style="margin-top:0">${q.t}</p><p class="note" style="font-size:15px;margin:0">حلّ الطالبة ريم:</p><div class="sol" id="eSol">${q.L.map((l,k)=>`<button type="button" class="ln" data-k="${k}"><b>الخطوة ${A(k+1)}</b>${l}</button>`).join('')}</div><div id="eFix"></div></div><div class="fb" id="eFb"></div><div class="row" style="margin-top:12px"><button class="btn" id="eNext" type="button" hidden>${i<ER.length-1?'الحل التالي':'النتيجة'}</button></div>`;
  $('#eSol').onclick=e=>{const b=e.target.closest('.ln');if(!b||E.phase!=='find')return;const k=+b.dataset.k,f=$('#eFb');
   if(k===q.w){b.classList.add('no');E.phase='fix';addPts(E.miss?1:3);f.className='fb';f.textContent='وجدتِ الخطوة الخاطئة! اختاري التصحيح المناسب:';
    const order=shuffle(q.fix.map((_,j)=>j));$('#eFix').innerHTML=`<div class="opts" id="eOpts">${order.map(j=>`<button type="button" class="opt" data-j="${j}">${q.fix[j]}</button>`).join('')}</div>`;
    $('#eOpts').onclick=ev=>{const o=ev.target.closest('.opt');if(!o||o.disabled)return;
     if(+o.dataset.j===0){o.classList.add('right');$('#eOpts').querySelectorAll('.opt').forEach(x=>x.disabled=true);f.className='fb good';f.textContent='صحيح! '+q.why;addPts(E.fmiss?1:3);if(!E.miss&&!E.fmiss)E.found++;$('#eNext').hidden=false}
-    else{E.fmiss++;o.classList.add('no');o.disabled=true;f.className='fb bad';f.textContent=q.ff[+o.dataset.j]}}}
+    else{E.fmiss++;o.classList.add('no');o.disabled=true;if(E.fmiss>=2){$('#eOpts').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('right')});f.className='fb bad';f.textContent='انتهت المحاولتان. '+q.why;$('#eNext').hidden=false;return}f.className='fb bad';f.textContent=q.ff[+o.dataset.j]+' لديكِ محاولة أخرى.'}}}
   else{E.miss++;b.classList.add('fine','wrong');setTimeout(()=>b.classList.remove('wrong'),400);f.className='fb bad';f.textContent='هذه الخطوة صحيحة. ابحثي عن غيرها.'}};
  $('#eNext').onclick=()=>{if(E.i<ER.length-1)eStart(E.i+1);else{finish('errors');$('#eProg').style.width='100%';$('#eCount').textContent='';$('#eBox').innerHTML=doneBox(`صحّحتنّ ${A(ER.length)} حلول خاطئة، منها ${A(E.found)} من المحاولة الأولى.`)}}}
 
@@ -661,7 +721,7 @@ let armed=false;$('#bReset').onclick=()=>{if(!armed){armed=true;$('#bReset').tex
 const VIEWS=['home','cards','sort','lab','wall','tf','quiz','board','design','judge','errors'];
 function route(){const v=(location.hash||'#home').slice(1);const id=VIEWS.includes(v)?v:'home';
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id));clearInterval(T.timer);T.live=false;window.scrollTo(0,0);
- if(id==='home')home();if(id==='cards')card();if(id==='sort')sortStart(0);if(id==='lab')labSet(LB.p);if(id==='wall')wallStart(0);if(id==='tf')tfReady();if(id==='quiz'){Q={i:0,first:0,tried:false};qShow()}if(id==='board')boardDraw();if(id==='design')desStart(0);if(id==='judge')jStart(0);if(id==='errors')eStart(0)}
+ if(id==='home')home();if(id==='cards')card();if(id==='sort')sortStart(0);if(id==='lab')labSet(LB.p);if(id==='wall')wallStart(0);if(id==='tf')tfReady();if(id==='quiz')qStart();if(id==='board')boardDraw();if(id==='design')desStart(0);if(id==='judge')jStart(0);if(id==='errors')eStart(0)}
 addEventListener('hashchange',route);
 chip();route();
 }

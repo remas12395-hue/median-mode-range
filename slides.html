@@ -68,6 +68,16 @@ section.act .card{background:#2A4CC6;box-shadow:none;border-top:14px solid var(-
 table{font-size:32px;color:var(--ink);width:100%}
 .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.tl{display:flex;flex-direction:column;gap:12px}
+.trow{display:grid;grid-template-columns:220px 1fr 170px;gap:28px;align-items:center;padding:14px 28px;border-radius:18px;background:#FDFDFB;box-shadow:0 4px 0 #D9E0F5}
+.trow .tm{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:36px;font-weight:800;color:var(--band);white-space:nowrap}
+.trow .what{font-size:32px;color:var(--ink)}
+.tg{justify-self:start;font-size:26px;font-weight:700;padding:4px 22px;border-radius:30px;white-space:nowrap}
+.tg.core{background:var(--band);color:var(--paper)}
+.tg.spare{background:var(--sun);color:var(--ink)}
+.trow.spare{background:#FFF4D6}
+.lvl3{display:flex;flex-direction:column;gap:12px}
+.lvl3 .num{font-size:96px}
 
 #nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#14213DCC;color:#fff;padding:6px 12px;border-radius:99px;font:600 16px 'IBM Plex Sans Arabic',Tahoma,sans-serif;z-index:5}
 #nav button,#nav a{min-width:44px;min-height:44px;border:0;border-radius:99px;background:#FFC83D;color:#14213D;font:700 16px inherit;font-family:inherit;cursor:pointer;padding:0 14px;display:grid;place-items:center;text-decoration:none}
@@ -105,6 +115,20 @@ table{font-size:32px;color:var(--ink);width:100%}
 <p>نتذكّر من الدرس السابق: <b>المتوسط الحسابي</b> = مجموع القيم ÷ عددها.</p>
 
 </section>
+<section id="path">
+<div class="head"><p class="pill">مسار الحصة</p><h2>٤٠ دقيقة للمسار الأساسي، و٥ دقائق احتياطية</h2></div>
+<div class="tl">
+<div class="trow"><p class="tm">٠ – ٦</p><p class="what">التهيئة: استعد والطابور الحي</p><p class="tg core">أساسي</p></div>
+<div class="trow"><p class="tm">٦ – ١٣</p><p class="what">الوسيط والمنوال: أين ذهب الوسيط؟ والمفهوم ومثال الطيور</p><p class="tg core">أساسي</p></div>
+<div class="trow"><p class="tm">١٣ – ٢٠</p><p class="what">رتّبي واكتشفي على أجهزة المجموعات</p><p class="tg core">أساسي</p></div>
+<div class="trow"><p class="tm">٢٠ – ٣٠</p><p class="what">المدى ومختبر المقاييس مع التفسير المكتوب</p><p class="tg core">أساسي</p></div>
+<div class="trow"><p class="tm">٣٠ – ٣٤</p><p class="what">مناقشة سريعة: مثالا الطقس والصحاري</p><p class="tg core">أساسي</p></div>
+<div class="trow"><p class="tm">٣٤ – ٤٠</p><p class="what">اختبار الخروج الفردي</p><p class="tg core">أساسي</p></div>
+<div class="trow spare"><p class="tm">٤٠ – ٤٥</p><p class="what">احتياطي: تأخر الانتقال، أو نشاط إثرائي إن بقي وقت</p><p class="tg spare">احتياطي</p></div>
+</div>
+<p>الأنشطة الإثرائية والواجب في القسم الأخير من العرض.</p>
+
+</section>
 <section id="ready" class="tint">
 <div class="head"><p class="pill">استعد · ص ٧٥</p><h2>أعاصير المحيط الأطلسي</h2></div>
 <p class="lead">عدد أعاصير المحيط الأطلسي في عدة سنوات:</p>
@@ -124,7 +148,7 @@ table{font-size:32px;color:var(--ink);width:100%}
 
 </section>
 <section id="act1" class="act">
-<div class="head"><p class="pill">نشاط ١ · حركي · ٥ دقائق</p><h2>الطابور الحي</h2></div>
+<div class="head"><p class="pill">أساسي · نشاط ١ · حركي · ٦ دقائق</p><h2>الطابور الحي</h2></div>
 <ol class="steps">
 <li>تقف ٧ طالبات أمام الصف، مع كل واحدة بطاقة عليها أحد أعداد الأعاصير.</li>
 <li>يرتّبهن الصف من الأصغر إلى الأكبر. من تقف في المنتصف؟ <b>الوسيط</b></li>
@@ -151,11 +175,11 @@ table{font-size:32px;color:var(--ink);width:100%}
 <div class="card mod rise" style="--i:2"><h3>المنوال</h3><p>القيمة الأكثر تكراراً</p></div>
 </div>
 <p>أما <b>المدى</b> فلا يصف المركز، بل يصف مقدار تباعد البيانات أو تقاربها.</p>
-<p class="go">نشاط رقمي: <a href="index.html#cards">افتحي بطاقات المفردات</a></p>
+<p class="go">نشاط رقمي إثرائي: <a href="index.html#cards">افتحي بطاقات المفردات</a></p>
 
 </section>
 <section id="act2" class="act">
-<div class="head"><p class="pill">نشاط ٢ · حركي · ٥ دقائق</p><h2>أين ذهب الوسيط؟</h2></div>
+<div class="head"><p class="pill">أساسي · نشاط ٢ · حركي · ضمن المفهوم</p><h2>أين ذهب الوسيط؟</h2></div>
 <ol class="steps">
 <li>تنضم طالبة ثامنة ببطاقة ٦ إلى الطابور، فيصبح عدد البيانات زوجياً.</li>
 <li>من في المنتصف الآن؟ لا أحد! بل طالبتان: ٧ و٨.</li>
@@ -214,13 +238,13 @@ table{font-size:32px;color:var(--ink);width:100%}
 
 </section>
 <section id="act3" class="act">
-<div class="head"><p class="pill">نشاط ٣ · سحب وإفلات · ٦ دقائق</p><h2>رتّبي واكتشفي</h2></div>
+<div class="head"><p class="pill">أساسي · نشاط ٣ · سحب وإفلات · ٧ دقائق</p><h2>رتّبي واكتشفي</h2></div>
 <div class="cols">
 <ol class="steps">
 <li>افتحي النشاط على جهاز المجموعة.</li>
 <li>اسحبي البطاقات ورتّبيها من الأصغر إلى الأكبر، ثم تحقّقي.</li>
 <li>اضغطي على الوسيط، ثم على المنوال، ثم اختاري المدى.</li>
-<li>تتناوب الطالبات على الجهاز في كل جولة.</li>
+<li>تُظهر الشاشة في كل جولة الطالبة التي عليها الدور، والبقية يتحققن.</li>
 </ol>
 <div class="card"><h3>أربع جولات</h3>
 <p>١. الطيور النادرة (مثال ١)</p>
@@ -244,7 +268,7 @@ table{font-size:32px;color:var(--ink);width:100%}
 
 </section>
 <section id="act4" class="act">
-<div class="head"><p class="pill">نشاط ٤ · محاكاة · ٨ دقائق</p><h2>مختبر المقاييس</h2></div>
+<div class="head"><p class="pill">أساسي · نشاط ٤ · محاكاة وتفسير مكتوب · ١٠ دقائق</p><h2>مختبر المقاييس</h2></div>
 <div class="cols">
 <div class="card"><h3>مدخرات العمّال: أنجزي المهام</h3>
 <p>١. غيّري أكبر قيمة (١٥٠) إلى ٣٠٠. ما الذي تغيّر؟</p>
@@ -255,7 +279,18 @@ table{font-size:32px;color:var(--ink);width:100%}
 <p class="lead" style="color:#FBFBF8">٩٨، ٨٣، ٧٥، ٧٤، ٧٠، ٨٢، ٩٥، ٨٨</p>
 <p>أوجدي مدى هذه البيانات، ثم اكتبي جملة تصف توزيعها. تحققي من إجابتك في تبويب «درجات نوف».</p></div>
 </div>
+<p class="lead">ثم اكتبي جملة تفسّر البيانات، وتقيّمها زميلة بمعيار من ٣ مستويات.</p>
 <p class="go"><a href="index.html#lab">افتحي النشاط: مختبر المقاييس</a></p>
+
+</section>
+<section id="rubric" class="tint">
+<div class="head"><p class="pill">معيار التفسير المكتوب</p><h2>كيف نقيّم جملة التفسير؟</h2></div>
+<p class="formula" style="font-size:44px">«المدى ___، وهذا يعني أن البيانات ___ لأن ___»</p>
+<div class="cols3">
+<div class="card rng rise" style="--i:0"><p class="num rng">١</p><h3>القيمة فقط</h3><p>«المدى ١٣٨».</p></div>
+<div class="card rng rise" style="--i:1"><p class="num rng">٢</p><h3>القيمة ومعناها</h3><p>«المدى ١٣٨، فالبيانات متباعدة».</p></div>
+<div class="card rng rise" style="--i:2"><p class="num rng">٣</p><h3>القيمة ومعناها وسياقها</h3><p>«المدى ١٣٨، فمدخرات العمّال متباعدة جداً: بعضهم يوفّر ١٢ ريالاً وبعضهم ١٥٠».</p></div>
+</div>
 
 </section>
 <section id="weather" class="tint">
@@ -270,28 +305,6 @@ table{font-size:32px;color:var(--ink);width:100%}
 <div class="card mod rise" style="--i:2"><h3>المنوال</h3><p>تكرر مرتين</p><p class="num mod">٣٦°س</p></div>
 <div class="card rng rise" style="--i:3"><h3>المدى</h3><p>٤٢ − ٣٥</p><p class="num rng">٧°س</p></div>
 </div>
-
-</section>
-<section id="act5" class="act">
-<div class="head"><p class="pill">نشاط ٥ · جمع بيانات حقيقية · ٨ دقائق</p><h2>بيانات صفّنا: شبر اليد</h2></div>
-<ol class="steps">
-<li>تقيس كل طالبة شبر يدها لأقرب سنتيمتر، وتكتبه على ورقة لاصقة.</li>
-<li>تلصق ورقتها فوق قيمتها على خط الأعداد في السبورة، فيتكوّن تمثيل بالنقاط.</li>
-<li>تحسب كل مجموعة المتوسط والوسيط والمنوال والمدى، وتتحقق في تبويب «بيانات صفّنا».</li>
-<li>ناقشي مجموعتك: أي مقياس يصف شبر الطالبة النموذجية في صفّنا؟ وهل بياناتنا متجمعة أم منتشرة؟</li>
-</ol>
-<p class="go"><a href="index.html#lab">افتحي مختبر المقاييس ← بيانات صفّنا</a></p>
-
-</section>
-<section id="wall" class="act">
-<div class="head"><p class="pill">نشاط رقمي · مطابقة · تثبيت</p><h2>جدار الكلمات</h2></div>
-<p class="lead">اضغطي على المصطلح، ثم على ما يطابقه.</p>
-<div class="cols3">
-<div class="card rise" style="--i:0"><h3>الجولة ١</h3><p>كل مصطلح وتعريفه: الوسيط، والمنوال، والمدى، والمتوسط، ومدى كبير وصغير.</p></div>
-<div class="card rise" style="--i:1"><h3>الجولة ٢</h3><p>للبيانات ٩، ٢، ١٢، ٥، ٢: طابقي كل مقياس بقيمته.</p></div>
-<div class="card rise" style="--i:2"><h3>الجولة ٣</h3><p>للبيانات ٣٥، ٣٦، ٣٦، ٣٨، ٤١، ٤٢: عدد زوجي.</p></div>
-</div>
-<p class="go"><a href="index.html#wall">افتحي النشاط: جدار الكلمات</a></p>
 
 </section>
 <section id="sahara" class="tint">
@@ -314,87 +327,19 @@ table{font-size:32px;color:var(--ink);width:100%}
 </div>
 
 </section>
-<section id="measure">
-<div class="head"><p class="pill">قياس هدف الدرس</p><h2>ثلاثة أنشطة تقيس هدف الدرس</h2></div>
-<div class="cols3">
-<div class="card med rise" style="--i:0"><h3>صمّمي البيانات</h3><p><b>يقيس: الإيجاد</b></p><p>مسألة عكسية لها أكثر من حل، فلا تحلّها الطالبة إلا إذا فهمت معنى كل مقياس.</p></div>
-<div class="card rng rise" style="--i:1"><h3>احكمي بالبيانات</h3><p><b>يقيس: التفسير</b></p><p>قرار في موقف واقعي، تبرّره الطالبة كتابةً بالمقاييس كما في أسئلة «اكتب» و«تبرير».</p></div>
-<div class="card mod rise" style="--i:2"><h3>صيّادة الأخطاء</h3><p><b>يقيس: الإيجاد والتفسير</b></p><p>تحليل حلول خاطئة يستهدف المفاهيم الخاطئة الشائعة، وينمّي مراجعة الطالبة لطريقة تفكيرها.</p></div>
-</div>
-<p>اختاري منها ما يناسب وقت الحصة، أو استخدميها في حصة تالية أو واجباً.</p>
-
-</section>
-<section id="design" class="act">
-<div class="head"><p class="pill">نشاط تقويمي أ · مسألة عكسية · ٧ دقائق</p><h2>صمّمي البيانات</h2></div>
-<div class="cols">
-<ol class="steps">
-<li>اكتبي أعداداً تحقق كل الشروط.</li>
-<li>يتحوّل كل شرط إلى اللون الأخضر عند تحققه.</li>
-<li>بعد أول حل، ابحثي عن حل آخر مختلف (+٥ نقاط).</li>
-<li>ثلاثة تحديات، والثالث يضيف المتوسط الحسابي.</li>
-</ol>
-<div class="card"><h3>التحدي الأول</h3>
-<p class="lead" style="color:#FBFBF8">كوّني ٥ قيم:</p>
-<p>الوسيط = ١٠<br>المنوال = ١٢<br>المدى = ٨</p></div>
-</div>
-<p class="go"><a href="index.html#design">افتحي النشاط: صمّمي البيانات</a></p>
-
-</section>
-<section id="judge" class="act">
-<div class="head"><p class="pill">نشاط تقويمي ب · قرار من الواقع · ٨ دقائق</p><h2>احكمي بالبيانات</h2></div>
-<div class="cols">
-<div class="card"><h3>نقاط فريقين في ٧ جولات</h3>
-<p>الفريق (أ): ٨، ٩، ٩، ١٠، ١١، ٩، ١٠</p>
-<p>الفريق (ب): ٢، ١٤، ٩، ٤، ١٥، ٩، ١٣</p>
-<p class="lead" style="color:#FBFBF8">أي الفريقين يُعتمد عليه في كل جولة؟</p></div>
-<ol class="steps">
-<li>احسبي الوسيط والمنوال والمدى لكل فريق.</li>
-<li>اختاري الفريق والسبب.</li>
-<li>اكتبي مبررك في جملتين، ثم قارنيه بالإجابة النموذجية.</li>
-</ol>
-</div>
-<p class="go"><a href="index.html#judge">افتحي النشاط: احكمي بالبيانات</a></p>
-
-</section>
-<section id="errors" class="act">
-<div class="head"><p class="pill">نشاط تقويمي ج · تحليل أخطاء · ٦ دقائق</p><h2>صيّادة الأخطاء</h2></div>
-<div class="cols">
-<div class="card"><h3>حلّ الطالبة ريم</h3>
-<p>أوجدي الوسيط للبيانات: ٧، ٣، ٩، ٢، ٥</p>
-<p>الخطوة ١: البيانات: ٧، ٣، ٩، ٢، ٥<br>الخطوة ٢: العدد الأوسط هو ٩<br>الخطوة ٣: إذن الوسيط = ٩</p>
-<p class="lead" style="color:#FBFBF8">أين الخطأ؟</p></div>
-<ol class="steps">
-<li>ستة حلول، في كل حل خطوة خاطئة واحدة.</li>
-<li>اضغطي على الخطوة الخاطئة.</li>
-<li>اختاري التصحيح، واقرئي سبب الخطأ.</li>
-</ol>
-</div>
-<p class="go"><a href="index.html#errors">افتحي النشاط: صيّادة الأخطاء</a></p>
-
-</section>
-<section id="act6" class="act">
-<div class="head"><p class="pill">نشاط ٦ · تحدٍّ مؤقت · ٨ دقائق</p><h2>صح أم خطأ؟</h2></div>
-<div class="cols">
-<ol class="steps">
-<li>عشر عبارات، ولكل عبارة ٢٠ ثانية.</li>
-<li>تتفق المجموعة على الإجابة ثم تضغط: صح أو خطأ.</li>
-<li>الإجابة الصحيحة = ٥ نقاط، والأسرع تكسب نقاطاً إضافية.</li>
-<li>بعد كل عبارة: مجموعة واحدة تشرح لماذا.</li>
-</ol>
-<div class="card"><h3>مثال من التحدي</h3>
-<p class="lead" style="color:#FBFBF8">٢، ٣، ٣، ٣، ٤، ٥، ٦، ٧، ١٢</p>
-<p>«الوسيط = ٥». صح أم خطأ؟</p></div>
-</div>
-<p class="go"><a href="index.html#tf">افتحي النشاط: صح أم خطأ؟</a></p>
-
-</section>
 <section id="quiz" class="act">
-<div class="head"><p class="pill">نشاط ٧ · بطاقة الخروج · ٥ دقائق</p><h2>اختبار الخروج</h2></div>
-<p class="lead">تسعة أسئلة، ولكل خيار خاطئ شرح يوضح الخطأ. حاولي حتى تصلي إلى الإجابة الصحيحة.</p>
-<div class="cols3">
-<div class="card rise" style="--i:0"><h3>أجد</h3><p>الوسيط والمنوال والمدى لمجموعة بيانات.</p></div>
-<div class="card rise" style="--i:1"><h3>أفسّر</h3><p>ماذا يعني المدى الكبير أو الصغير؟</p></div>
-<div class="card rise" style="--i:2"><h3>أختار</h3><p>أي مقياس يصف البيانات أفضل وصف؟</p></div>
+<div class="head"><p class="pill">أساسي · نشاط ٧ · اختبار الخروج الفردي · ٦ دقائق</p><h2>اختبار الخروج: كل طالبة وحدها</h2></div>
+<div class="cols">
+<ol class="steps">
+<li>تكتب الطالبة اسمها، ثم تجيب وحدها.</li>
+<li>لكل سؤال محاولتان، ثم يظهر الحل دون احتساب.</li>
+<li>السؤال الأخير تفسير مكتوب تقيّمه بالمعيار.</li>
+<li>تعطي الجهاز للتالية: «طالبة جديدة».</li>
+</ol>
+<div class="card"><h3>شاشة النتيجة</h3>
+<p>عدد الإجابات الصحيحة من أول محاولة</p>
+<p>مستوى التفسير المكتوب</p>
+<p>ما تحتاج الطالبة مراجعته، مثل: عدم ترتيب البيانات</p></div>
 </div>
 <div class="row">
 <p class="go"><a href="index.html#quiz">افتحي اختبار الخروج</a></p>
@@ -410,7 +355,103 @@ table{font-size:32px;color:var(--ink);width:100%}
 <div class="card rng rise" style="--i:2"><h3>المدى</h3><p>أكبر قيمة − أصغر قيمة. يصف تباعد البيانات.</p></div>
 <div class="card avg rise" style="--i:3"><h3>المتوسط</h3><p>مجموع القيم ÷ عددها. يتأثر بالقيم المتطرفة.</p></div>
 </div>
-<div class="card"><h3>الواجب</h3><p>تدرب وحل المسائل: ٦، ٧، ٨، ١٠، ١٤ (ص ٧٨–٧٩)، وتدريب على اختبار: ٢١ (ص ٨٠).</p></div>
+<div class="card"><h3>الواجب</h3><p>تدرب وحل المسائل: ٦، ٧، ٨، ١٠، ١٤ (ص ٧٨–٧٩)، وتدريب على اختبار: ٢١ (ص ٨٠). ورقمياً: جدار الكلمات وصيّادة الأخطاء.</p></div>
+
+</section>
+<section id="act5" class="act">
+<div class="head"><p class="pill">إثرائي · نشاط ٥ · جمع بيانات حقيقية · ٨ دقائق</p><h2>بيانات صفّنا: شبر اليد</h2></div>
+<ol class="steps">
+<li>تقيس كل طالبة شبر يدها لأقرب سنتيمتر، وتكتبه على ورقة لاصقة.</li>
+<li>تلصق ورقتها فوق قيمتها على خط الأعداد في السبورة، فيتكوّن تمثيل بالنقاط.</li>
+<li>تحسب كل مجموعة المتوسط والوسيط والمنوال والمدى، وتتحقق في تبويب «بيانات صفّنا».</li>
+<li>ناقشي مجموعتك: أي مقياس يصف شبر الطالبة النموذجية في صفّنا؟ وهل بياناتنا متجمعة أم منتشرة؟</li>
+</ol>
+<p class="go"><a href="index.html#lab">افتحي مختبر المقاييس ← بيانات صفّنا</a></p>
+
+</section>
+<section id="wall" class="act">
+<div class="head"><p class="pill">واجب · نشاط رقمي · مطابقة</p><h2>جدار الكلمات</h2></div>
+<p class="lead">اضغطي على المصطلح، ثم على ما يطابقه.</p>
+<div class="cols3">
+<div class="card rise" style="--i:0"><h3>الجولة ١</h3><p>كل مصطلح وتعريفه: الوسيط، والمنوال، والمدى، والمتوسط، ومدى كبير وصغير.</p></div>
+<div class="card rise" style="--i:1"><h3>الجولة ٢</h3><p>للبيانات ٩، ٢، ١٢، ٥، ٢: طابقي كل مقياس بقيمته.</p></div>
+<div class="card rise" style="--i:2"><h3>الجولة ٣</h3><p>للبيانات ٣٥، ٣٦، ٣٦، ٣٨، ٤١، ٤٢: عدد زوجي.</p></div>
+</div>
+<p class="go"><a href="index.html#wall">افتحي النشاط: جدار الكلمات</a></p>
+
+</section>
+<section id="act6" class="act">
+<div class="head"><p class="pill">إثرائي · نشاط ٦ · تحدٍّ مؤقت · ٨ دقائق</p><h2>صح أم خطأ؟</h2></div>
+<div class="cols">
+<ol class="steps">
+<li>عشر عبارات، ولكل عبارة ٢٠ ثانية.</li>
+<li>تتفق المجموعة على الإجابة ثم تضغط: صح أو خطأ.</li>
+<li>الإجابة الصحيحة = ٥ نقاط، والأسرع تكسب نقاطاً إضافية.</li>
+<li>بعد كل عبارة: مجموعة واحدة تشرح لماذا.</li>
+</ol>
+<div class="card"><h3>مثال من التحدي</h3>
+<p class="lead" style="color:#FBFBF8">٢، ٣، ٣، ٣، ٤، ٥، ٦، ٧، ١٢</p>
+<p>«الوسيط = ٥». صح أم خطأ؟</p></div>
+</div>
+<p class="go"><a href="index.html#tf">افتحي النشاط: صح أم خطأ؟</a></p>
+
+</section>
+<section id="measure">
+<div class="head"><p class="pill">قياس هدف الدرس</p><h2>ثلاثة أنشطة تقيس هدف الدرس</h2></div>
+<div class="cols3">
+<div class="card med rise" style="--i:0"><h3>صمّمي البيانات</h3><p><b>يقيس: الإيجاد</b></p><p>مسألة عكسية لها أكثر من حل، فلا تحلّها الطالبة إلا إذا فهمت معنى كل مقياس.</p></div>
+<div class="card rng rise" style="--i:1"><h3>احكمي بالبيانات</h3><p><b>يقيس: التفسير</b></p><p>قرار في موقف واقعي، تبرّره الطالبة كتابةً بالمقاييس كما في أسئلة «اكتب» و«تبرير».</p></div>
+<div class="card mod rise" style="--i:2"><h3>صيّادة الأخطاء</h3><p><b>يقيس: الإيجاد والتفسير</b></p><p>تحليل حلول خاطئة يستهدف المفاهيم الخاطئة الشائعة، وينمّي مراجعة الطالبة لطريقة تفكيرها.</p></div>
+</div>
+<p>«صمّمي البيانات» و«احكمي بالبيانات» إثرائيان إن بقي وقت، و«صيّادة الأخطاء» واجب.</p>
+
+</section>
+<section id="design" class="act">
+<div class="head"><p class="pill">إثرائي · نشاط تقويمي أ · مسألة عكسية · ٧ دقائق</p><h2>صمّمي البيانات</h2></div>
+<div class="cols">
+<ol class="steps">
+<li>اكتبي أعداداً تحقق كل الشروط.</li>
+<li>يتحوّل كل شرط إلى اللون الأخضر عند تحققه.</li>
+<li>بعد أول حل، ابحثي عن حل آخر مختلف (+٥ نقاط).</li>
+<li>ثلاثة تحديات، والثالث يضيف المتوسط الحسابي.</li>
+</ol>
+<div class="card"><h3>التحدي الأول</h3>
+<p class="lead" style="color:#FBFBF8">كوّني ٥ قيم:</p>
+<p>الوسيط = ١٠<br>المنوال = ١٢<br>المدى = ٨</p></div>
+</div>
+<p class="go"><a href="index.html#design">افتحي النشاط: صمّمي البيانات</a></p>
+
+</section>
+<section id="judge" class="act">
+<div class="head"><p class="pill">إثرائي · نشاط تقويمي ب · قرار من الواقع · ٨ دقائق</p><h2>احكمي بالبيانات</h2></div>
+<div class="cols">
+<div class="card"><h3>نقاط فريقين في ٧ جولات</h3>
+<p>الفريق (أ): ٨، ٩، ٩، ١٠، ١١، ٩، ١٠</p>
+<p>الفريق (ب): ٢، ١٤، ٩، ٤، ١٥، ٩، ١٣</p>
+<p class="lead" style="color:#FBFBF8">أي الفريقين يُعتمد عليه في كل جولة؟</p></div>
+<ol class="steps">
+<li>احسبي الوسيط والمنوال والمدى لكل فريق.</li>
+<li>اختاري الفريق والسبب.</li>
+<li>اكتبي مبررك بنفسك، وقيّميه بالمعيار، ثم قارنيه بالإجابة النموذجية.</li>
+</ol>
+</div>
+<p class="go"><a href="index.html#judge">افتحي النشاط: احكمي بالبيانات</a></p>
+
+</section>
+<section id="errors" class="act">
+<div class="head"><p class="pill">واجب · نشاط تقويمي ج · تحليل أخطاء</p><h2>صيّادة الأخطاء</h2></div>
+<div class="cols">
+<div class="card"><h3>حلّ الطالبة ريم</h3>
+<p>أوجدي الوسيط للبيانات: ٧، ٣، ٩، ٢، ٥</p>
+<p>الخطوة ١: البيانات: ٧، ٣، ٩، ٢، ٥<br>الخطوة ٢: العدد الأوسط هو ٩<br>الخطوة ٣: إذن الوسيط = ٩</p>
+<p class="lead" style="color:#FBFBF8">أين الخطأ؟</p></div>
+<ol class="steps">
+<li>ستة حلول، في كل حل خطوة خاطئة واحدة.</li>
+<li>اضغطي على الخطوة الخاطئة.</li>
+<li>اختاري التصحيح، واقرئي سبب الخطأ.</li>
+</ol>
+</div>
+<p class="go"><a href="index.html#errors">افتحي النشاط: صيّادة الأخطاء</a></p>
 
 </section>
 </div>
@@ -418,7 +459,7 @@ table{font-size:32px;color:var(--ink);width:100%}
 <script>
 {const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
 const D='٠١٢٣٤٥٦٧٨٩',A=n=>String(n).replace(/\d/g,d=>D[d]);
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function fit(){const H=innerHeight-72,k=Math.min(innerWidth/1920,H/1080);st.style.top=(H/2)+'px';st.style.transform=`translate(-50%,-50%) scale(${k})`}
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('cnt').textContent=A(i+1)+' / '+A(S.length);history.replaceState(null,'','#'+(i+1))}
 document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1)});
