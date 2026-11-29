@@ -13,7 +13,7 @@
    COLOUR deep workbook blue band, white page, sun-yellow for points; median blue, mode orange, range green, mean purple
    TYPE Baloo Bhaijaan 2 for titles and tiles + IBM Plex Sans Arabic for text
    LAYOUT laptop: band with title and plot, then group picker and a 3-column activity grid; tablet/phone: stacked, tiles wrap */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1430);--ink:light-dark(#14213d,#eef1ff);--mute:light-dark(#55617f,#a9b3d6);--soft:light-dark(#f1f4ff,#18204a);--line:light-dark(#d3dbf5,#2e3a70);--band:light-dark(#1d3db8,#14256f);--sun:#ffc83d;--med:light-dark(#1d5fe0,#7aa7ff);--mod:light-dark(#e2620b,#ff9a4d);--rng:light-dark(#0c8f4f,#4fd18b);--avg:light-dark(#8a2be2,#c08bff);--bad:light-dark(#d93025,#ff7066);--dot:light-dark(#33415f,#c9d2f2)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#14202b);--ink:light-dark(#23395b,#eef1f6);--mute:light-dark(#55657a,#a9b8c6);--soft:light-dark(#eef4f4,#1c2c3a);--line:light-dark(#d3dee3,#34495a);--band:light-dark(#3d6a8e,#25445e);--sun:#f2d49b;--med:light-dark(#3f72b5,#8fb3e0);--mod:light-dark(#c2703a,#e6a477);--rng:light-dark(#3a7d60,#7cc4a2);--avg:light-dark(#7a5aa8,#b9a0dc);--bad:light-dark(#b5524e,#e88a86);--dot:light-dark(#4a5a70,#c9d4dc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -26,10 +26,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top a{color:#fff;text-decoration:none;font-weight:700}
 .top .sp{flex:1}
 .chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;white-space:nowrap}
-.chip b{background:var(--sun);color:#14213d;border-radius:99px;padding:0 10px;font-family:"Baloo Bhaijaan 2",sans-serif}
+.chip b{background:var(--sun);color:#23395b;border-radius:99px;padding:0 10px;font-family:"Baloo Bhaijaan 2",sans-serif}
 .band{padding:clamp(24px,4vw,52px) max(16px,5vw);background-color:var(--band);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1240px;margin:auto}
-.hero p{margin:6px 0 0;max-width:46ch;color:#dfe6ff}
+.hero p{margin:6px 0 0;max-width:46ch;color:#e4edf3}
 .plotcard{background:var(--bg);color:var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
 .plotcard .cap{font-size:14px;color:var(--mute);margin:0 4px}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -141,7 +141,7 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
 .bar .row button{min-width:52px;min-height:46px;border-radius:12px;border:2px solid var(--line);font-weight:800}
 .done-box{text-align:center;padding:26px;border-radius:20px;background:color-mix(in srgb,var(--sun) 22%,var(--bg))}
 .done-box .big{font-size:56px;color:var(--ink)}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--sun);color:#14213d;font-weight:800;font-size:22px;padding:10px 24px;border-radius:99px;transition:transform .3s;z-index:60;font-family:"Baloo Bhaijaan 2",sans-serif}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--sun);color:#23395b;font-weight:800;font-size:22px;padding:10px 24px;border-radius:99px;transition:transform .3s;z-index:60;font-family:"Baloo Bhaijaan 2",sans-serif}
 #toast.on{transform:translate(-50%,0)}
 .note{font-size:14px;color:var(--mute)}
 .cons{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
@@ -169,7 +169,7 @@ textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:10px;borde
 .actsh{margin-top:26px}
 .turn{display:inline-block;margin:0 0 10px;padding:6px 16px;border-radius:99px;background:color-mix(in srgb,var(--sun) 40%,var(--bg));font-weight:700}
 .tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 10px;border-radius:99px;margin-inline-start:8px;vertical-align:middle}
-.tag.core{background:var(--band);color:#fff}.tag.extra{background:var(--sun);color:#14213d}.tag.home{background:var(--rng);color:#fff}
+.tag.core{background:var(--band);color:#fff}.tag.extra{background:var(--sun);color:#23395b}.tag.home{background:var(--rng);color:#fff}
 .path{margin:6px 0 0;padding:12px 16px;border-radius:14px;background:var(--soft);font-weight:600}
 .rub{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;display:grid;gap:6px}
 .rub legend{font-weight:700;padding:0 6px}
@@ -350,7 +350,7 @@ function stats(v){const s=v.slice().sort((a,b)=>a-b),n=s.length;const sum=s.redu
 const modeTxt=m=>m.length?m.map(A).join(' و'):'لا يوجد';
 
 /* ---------- state ---------- */
-const GROUPS=[{n:'المجموعة الزرقاء',c:'#1d5fe0'},{n:'المجموعة البرتقالية',c:'#e2620b'},{n:'المجموعة الخضراء',c:'#0c8f4f'},{n:'المجموعة البنفسجية',c:'#8a2be2'}];
+const GROUPS=[{n:'المجموعة الزرقاء',c:'#3f72b5'},{n:'المجموعة البرتقالية',c:'#c2703a'},{n:'المجموعة الخضراء',c:'#3a7d60'},{n:'المجموعة البنفسجية',c:'#7a5aa8'}];
 let state={group:null,score:0,done:{},board:[0,0,0,0],size:4};
 try{const s=JSON.parse(localStorage.getItem('mmr-v1')||'null');if(s)state=Object.assign(state,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('mmr-v1',JSON.stringify(state))}catch(e){}};
@@ -538,7 +538,7 @@ const WALL=[
  {data:'٣٥، ٣٦، ٣٦، ٣٨، ٤١، ٤٢',p:[['الوسيط','٣٧'],['المنوال','٣٦'],['المدى','٧'],['المتوسط الحسابي','٣٨']]}];
 const WHD={'الوسيط':'الوسيط يتعلق بموقع العدد في البيانات، لا بتكراره ولا بحجمه.','المنوال':'المنوال يتعلق بعدد مرات ظهور القيمة.','المدى':'المدى يقارن بين طرفي البيانات.','المتوسط الحسابي':'المتوسط يحتاج إلى كل القيم، لا إلى قيمة واحدة منها.','مقاييس النزعة المركزية':'هذه المقاييس تصف مركز البيانات. ما المقاييس التي تعلّمناها لذلك؟','مدى كبير':'إذا كان الفرق بين الطرفين كبيراً، فهل القيم قريبة من بعضها أم بعيدة؟','مدى صغير':'إذا كان الفرق بين الطرفين صغيراً، فهل القيم قريبة من بعضها أم بعيدة؟'};
 const WHN={'الوسيط':'رتّبي البيانات أولاً، ثم ابحثي عن العدد الأوسط أو العددين الأوسطين.','المنوال':'عدّي مرات ظهور كل قيمة في البيانات.','المدى':'حدّدي أكبر قيمة وأصغر قيمة، ثم احسبي الفرق بينهما.','المتوسط الحسابي':'اجمعي كل القيم، ثم اقسمي المجموع على عددها.'};
-const PAIRC=['var(--med)','var(--mod)','var(--rng)','var(--avg)','var(--band)','#c2185b','#00838f'];
+const PAIRC=['var(--med)','var(--mod)','var(--rng)','var(--avg)','var(--band)','#a8607a','#3f8a8f'];
 let WL;
 function wallStart(r){WL={r,sel:null,left:WALL[r].p.length,miss:0};const R=WALL[r];
  $('#wRound').textContent=`الجولة ${A(r+1)} من ${A(WALL.length)}`;$('#wData').innerHTML=TURN()+(R.data?`<div class="dataline">البيانات: ${R.data}</div>`:'');

@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600..800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <style>
 *{margin:0}
-html,body{height:100%;background:#0E1430;overflow:hidden}
+html,body{height:100%;background:#1F3446;overflow:hidden}
 body{font:32px/1.2 sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
-#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;display:none}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;display:none;isolation:isolate}
 #stage>section.on{display:flex}
 h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}
 p,li,h1,h2,h3,td,th{overflow-wrap:break-word}
 table{width:100%;border-collapse:separate;border-spacing:0;border:solid #0003;border-width:2px 0 0 2px}
 th,td{padding:.35em .6em;text-align:right;border:solid #0003;border-width:0 2px 2px 0}
-:root{--ink:#14213D;--paper:#FBFBF8;--tint:#EEF2FF;--band:#1D3DB8;--sun:#FFC83D;--med:#1D5FE0;--mod:#E2620B;--rng:#0C8F4F;--avg:#8A2BE2;--body:#3C4766;--pale:#DCE4FF}
+:root{--ink:#23395B;--paper:#FBFBF8;--tint:#EEF4F4;--band:#3D6A8E;--sun:#F2D49B;--med:#3F72B5;--mod:#C2703A;--rng:#3A7D60;--avg:#7A5AA8;--body:#4A5A70;--pale:#E4EDF3;--calm:#E8F1F2;--sand:#F6EBD3}
 section{padding:128px;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;direction:rtl;text-align:right;display:flex;flex-direction:column;gap:40px}
 section.act{background:var(--band);color:var(--paper)}
 section.tint{background:var(--tint)}
@@ -28,7 +28,7 @@ section.act h3{color:var(--paper)}
 .pill{align-self:flex-start;background:var(--sun);color:var(--ink);font-size:28px;font-weight:700;padding:6px 28px;border-radius:40px}
 section.act .pill{color:var(--ink)}
 .tiles{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.tile{box-sizing:border-box;width:120px;height:120px;border-radius:24px;border:4px solid var(--ink);background:#FDFDFB;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #C9D2EC}
+.tile{box-sizing:border-box;width:120px;height:120px;border-radius:24px;border:4px solid var(--ink);background:#FDFDFB;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #D3DDE6}
 .tile p{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:56px;font-weight:800;color:var(--ink);line-height:1}
 section.act .tile p{color:var(--ink)}
 .tile.sm{width:96px;height:96px;border-radius:20px}
@@ -43,8 +43,8 @@ section.act .tile.mod p{color:var(--paper)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
 .cols4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px}
-.card{background:#FDFDFB;padding:36px;border-radius:28px;border-top:14px solid var(--band);display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 #D9E0F5}
-section.act .card{background:#2A4CC6;box-shadow:none;border-top:14px solid var(--sun)}
+.card{background:#FDFDFB;padding:36px;border-radius:28px;border-top:14px solid var(--band);display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 0 #DDE5EA}
+section.act .card{background:#4C7899;box-shadow:none;border-top:14px solid var(--sun)}
 .card.med{border-top:14px solid var(--med)}
 .card.mod{border-top:14px solid var(--mod)}
 .card.rng{border-top:14px solid var(--rng)}
@@ -69,21 +69,28 @@ table{font-size:32px;color:var(--ink);width:100%}
 .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 .tl{display:flex;flex-direction:column;gap:12px}
-.trow{display:grid;grid-template-columns:220px 1fr 170px;gap:28px;align-items:center;padding:14px 28px;border-radius:18px;background:#FDFDFB;box-shadow:0 4px 0 #D9E0F5}
+.trow{display:grid;grid-template-columns:220px 1fr 170px;gap:28px;align-items:center;padding:14px 28px;border-radius:18px;background:#FDFDFB;box-shadow:0 4px 0 #DDE5EA}
 .trow .tm{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:36px;font-weight:800;color:var(--band);white-space:nowrap}
 .trow .what{font-size:32px;color:var(--ink)}
 .tg{justify-self:start;font-size:26px;font-weight:700;padding:4px 22px;border-radius:30px;white-space:nowrap}
 .tg.core{background:var(--band);color:var(--paper)}
 .tg.spare{background:var(--sun);color:var(--ink)}
-.trow.spare{background:#FFF4D6}
+.trow.spare{background:var(--sand)}
 .lvl3{display:flex;flex-direction:column;gap:12px}
 .lvl3 .num{font-size:96px}
+section.cover{background:var(--calm);color:var(--ink)}
+section.cover h1{color:var(--ink)}
+section.cover .lead{color:var(--body)}
+section.cover .note{color:var(--body)}
+section.cover .pill{background:var(--sand);color:var(--ink)}
+.wave{position:absolute;left:0;top:760px;width:1920px;height:320px;z-index:-1}
 
-#nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#14213DCC;color:#fff;padding:6px 12px;border-radius:99px;font:600 16px 'IBM Plex Sans Arabic',Tahoma,sans-serif;z-index:5}
-#nav button,#nav a{min-width:44px;min-height:44px;border:0;border-radius:99px;background:#FFC83D;color:#14213D;font:700 16px inherit;font-family:inherit;cursor:pointer;padding:0 14px;display:grid;place-items:center;text-decoration:none}
+#nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#23395BCC;color:#fff;padding:6px 12px;border-radius:99px;font:600 16px 'IBM Plex Sans Arabic',Tahoma,sans-serif;z-index:5}
+#nav button,#nav a{min-width:44px;min-height:44px;border:0;border-radius:99px;background:#F2D49B;color:#23395B;font:700 16px inherit;font-family:inherit;cursor:pointer;padding:0 14px;display:grid;place-items:center;text-decoration:none}
 </style></head><body>
 <div id="stage">
-<section id="cover" class="act" data-transition="fade">
+<section id="cover" class="cover" data-transition="fade">
+<svg class="wave" viewBox="0 0 1920 320" width="1920" height="320" aria-label="زخرفة موجات هادئة"><path d="M0 120 C320 60 640 180 960 120 S1600 60 1920 110 V320 H0 Z" fill="#D7E7EA"/><path d="M0 190 C360 140 700 240 1040 190 S1640 150 1920 185 V320 H0 Z" fill="#C9DEE2"/><path d="M0 255 C400 220 760 290 1120 255 S1680 225 1920 250 V320 H0 Z" fill="#BCD5DA"/></svg>
 <p class="pill">الفصل ٢: الإحصاء والتمثيلات البيانية · الدرس ٢-٥</p>
 <h1>الوسيط والمنوال والمدى</h1>
 <p class="lead">أجد الوسيط والمنوال والمدى لمجموعة بيانات، وأفسّرها.</p>
@@ -103,13 +110,13 @@ table{font-size:32px;color:var(--ink);width:100%}
 <section id="goal">
 <div class="head"><p class="pill">فكرة الدرس</p><h2>ماذا سنتعلم اليوم؟</h2></div>
 <div class="cols">
-<div class="card rise" style="--i:0"><h3>الهدف</h3><p class="lead" style="color:#14213D">أجد الوسيط والمنوال والمدى لمجموعة بيانات، وأفسّر ما تخبرني به.</p></div>
+<div class="card rise" style="--i:0"><h3>الهدف</h3><p class="lead" style="color:#23395B">أجد الوسيط والمنوال والمدى لمجموعة بيانات، وأفسّر ما تخبرني به.</p></div>
 <div class="card rise" style="--i:1"><h3>المفردات</h3>
 <div class="cols">
-<p class="pill" style="background:#EEF2FF">مقاييس النزعة المركزية</p>
-<p class="pill" style="background:#1D5FE0;color:#FBFBF8">الوسيط</p>
-<p class="pill" style="background:#E2620B;color:#FBFBF8">المنوال</p>
-<p class="pill" style="background:#0C8F4F;color:#FBFBF8">المدى</p>
+<p class="pill" style="background:#EEF4F4">مقاييس النزعة المركزية</p>
+<p class="pill" style="background:#3F72B5;color:#FBFBF8">الوسيط</p>
+<p class="pill" style="background:#C2703A;color:#FBFBF8">المنوال</p>
+<p class="pill" style="background:#3A7D60;color:#FBFBF8">المدى</p>
 </div></div>
 </div>
 <p>نتذكّر من الدرس السابق: <b>المتوسط الحسابي</b> = مجموع القيم ÷ عددها.</p>
@@ -234,7 +241,7 @@ table{font-size:32px;color:var(--ink);width:100%}
 <div class="tiles">
 <div class="tile rise" style="--i:0"><p>١٢</p></div><div class="tile rise" style="--i:1"><p>١٦</p></div><div class="tile mod rise" style="--i:2"><p>١٨</p></div><div class="tile mod rise" style="--i:3"><p>١٨</p></div><div class="tile rise" style="--i:4"><p>٢٥</p></div><div class="tile med rise" style="--i:5"><p>٢٨</p></div><div class="tile rise" style="--i:6"><p>٣٠</p></div><div class="tile rise" style="--i:7"><p>٣٤</p></div><div class="tile rise" style="--i:8"><p>٣٦</p></div><div class="tile rise" style="--i:9"><p>٤٢</p></div><div class="tile rise" style="--i:10"><p>٤٤</p></div>
 </div>
-<p class="lead" style="color:#14213D"><span style="color:#1D5FE0"><b>الوسيط ٢٨</b></span>: قبله ٥ قيم وبعده ٥ قيم. <span style="color:#E2620B"><b>المنوال ١٨</b></span>: تكرر مرتين.</p>
+<p class="lead" style="color:#23395B"><span style="color:#3F72B5"><b>الوسيط ٢٨</b></span>: قبله ٥ قيم وبعده ٥ قيم. <span style="color:#C2703A"><b>المنوال ١٨</b></span>: تكرر مرتين.</p>
 
 </section>
 <section id="act3" class="act">
@@ -321,7 +328,7 @@ table{font-size:32px;color:var(--ink);width:100%}
 <div class="card">
 <p>أ) تزيد مساحة نصف الصحاري على ٥٧٠٠٠٠ كلم² ← <b>الوسيط</b> ٦٤٠٠٠٠</p>
 <p>ب) المساحة الأكثر شيوعاً ٥٧٠٠٠٠ كلم² ← <b>لا يوجد منوال</b></p>
-<p style="color:#0C8F4F"><b>ج) تتنوع المساحات بصورة كبيرة ← المدى ٨٧٣٨٠٠٠ ✓ الإجابة الصحيحة</b></p>
+<p style="color:#3A7D60"><b>ج) تتنوع المساحات بصورة كبيرة ← المدى ٨٧٣٨٠٠٠ ✓ الإجابة الصحيحة</b></p>
 <p>د) لو قُسّمت بالتساوي لصارت كل منها ٢٢٠٠٠٠٠ ← <b>المتوسط</b> ٢٢٦٥٠٠٠</p>
 </div>
 </div>
