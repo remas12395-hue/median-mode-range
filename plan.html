@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة درس الوسيط والمنوال والمدى</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+/* VOICE a teacher's lesson plan to read, print and share: calm and tidy
+   IDEA a printed lesson-plan booklet with a soft cover band
+   PICTURE the 45-minute timeline drawn as proportional blocks
+   COLOUR paper white, calm steel blue band, sand accent; measures in muted blue, orange, green, purple
+   TYPE Baloo Bhaijaan 2 headings + IBM Plex Sans Arabic text
+   LAYOUT one reading column up to 900px, tables scroll on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#14202b);--ink:light-dark(#23395b,#eef1f6);--body:light-dark(#3f4d62,#c9d4dc);--mute:light-dark(#5f6f82,#a9b8c6);--soft:light-dark(#eef4f4,#1c2c3a);--line:light-dark(#d3dee3,#34495a);--band:light-dark(#3d6a8e,#25445e);--sand:light-dark(#f6ebd3,#4a3f2a);--med:light-dark(#3f72b5,#8fb3e0);--mod:light-dark(#c2703a,#e6a477);--rng:light-dark(#3a7d60,#7cc4a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ink);line-height:1.2;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:30px;margin:40px 0 10px}h3{font-size:22px;margin:26px 0 6px}
+a{color:var(--med);font-weight:600}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px max(16px,4vw);background:var(--band)}
+.top a{color:#fff;text-decoration:none;font-weight:700;min-height:40px;display:flex;align-items:center}
+.top .sp{flex:1}
+.cover{background:var(--band);color:#fff;padding:clamp(24px,4vw,48px) max(16px,5vw) 34px}
+.cover h1{color:#fff}.cover p{color:#e4edf3;margin:8px 0 0;max-width:60ch}
+.cover .pill{color:#23395b}
+.pill{display:inline-block;background:var(--sand);color:var(--ink);font-weight:700;font-size:14px;padding:2px 14px;border-radius:99px;margin-bottom:10px}
+main{max-width:900px;margin:auto;padding:10px max(16px,4vw) 70px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.toc a{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:15px;color:var(--ink)}
+.scroll{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);background:var(--soft);font-size:15px}
+td.n{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 10px;border-radius:99px;white-space:nowrap}
+.core{background:var(--band);color:#fff}.extra{background:var(--sand);color:var(--ink)}.home{background:var(--rng);color:#fff}.spare{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.timeline{display:flex;height:64px;border-radius:14px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+.timeline div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;padding:0 4px;text-align:center;line-height:1.2;border-inline-start:2px solid var(--bg)}
+.timeline div:first-child{border-inline-start:0}
+.tl-key{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+ol,ul{padding-inline-start:24px}li{margin:4px 0}
+.note{font-size:15px;color:var(--mute)}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){h2{font-size:25px}.timeline div{font-size:11px}table{font-size:14px}}
+@media print{.top{display:none}.cover{background:none;color:var(--ink)}.cover h1,.cover p{color:var(--ink)}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="روابط الدرس">
+  <a href="lesson.html">صفحة الدرس</a><span class="sp"></span>
+  <a href="index.html">الأنشطة</a><a href="slides.html">العرض</a>
+</nav>
+<header class="cover">
+  <p class="pill">الفصل ٢: الإحصاء والتمثيلات البيانية · الدرس ٢-٥ · ص ٧٥–٨٠</p>
+  <h1>خطة درس: الوسيط والمنوال والمدى</h1>
+  <p>الصف السادس الابتدائي · حصة واحدة (٤٥ دقيقة): مسار أساسي من خمسة أنشطة في ٤٠ دقيقة، وخمس دقائق احتياطية، وأنشطة إثرائية وواجب خارج المسار.</p>
+</header>
+<main>
+<div class="toc">
+  <a href="#data">بيانات الدرس</a><a href="#path">مسار الحصة</a><a href="#map">مواضع الأنشطة</a><a href="#links">روابط الأنشطة</a><a href="#flow">سير الدرس</a><a href="#details">تفاصيل الأنشطة</a><a href="#assess">التقويم</a><a href="#review">التقييم والتحسينات</a>
+</div>
+
+<h2 id="data">بيانات الدرس</h2>
+<div class="scroll"><table>
+<tr><th style="width:28%">البند</th><th>التفاصيل</th></tr>
+<tr><td>الدرس</td><td>٢-٥ الوسيط والمنوال والمدى، الفصل ٢: الإحصاء والتمثيلات البيانية، ص ٧٥–٨٠</td></tr>
+<tr><td>الصف</td><td>السادس الابتدائي</td></tr>
+<tr><td>الهدف</td><td>أن تجد الطالبة الوسيط والمنوال والمدى لمجموعة بيانات وتفسرها</td></tr>
+<tr><td>المفردات</td><td>مقاييس النزعة المركزية، الوسيط، المنوال، المدى</td></tr>
+<tr><td>الخبرة السابقة</td><td>المتوسط الحسابي (درس ٢-٤)، التمثيل بالنقاط (درس ٢-٣)</td></tr>
+<tr><td>الزمن</td><td>٤٥ دقيقة</td></tr>
+<tr><td>التجهيزات</td><td>جهاز لكل مجموعة، سبورة ذكية، بطاقات أرقام كبيرة، أوراق لاصقة، شريط أعداد ورقي على السبورة</td></tr>
+<tr><td>تنظيم الصف</td><td>أربع مجموعات من ٤–٥ طالبات، لكل مجموعة جهاز واحد تتناوب عليه الطالبات</td></tr>
+</table></div>
+
+<h2 id="path">مسار الحصة</h2>
+<p>المسار الأساسي يحقق الهدف كاملاً في ٤٠ دقيقة: الإيجاد في «رتّبي واكتشفي» والمختبر، والتفسير في الجملة المكتوبة واختبار الخروج. لا يبدأ أي نشاط إثرائي قبل اختبار الخروج.</p>
+<div class="timeline" role="img" aria-label="خط زمني للحصة من صفر إلى خمس وأربعين دقيقة">
+  <div style="flex:6;background:#3d6a8e">الطابور الحي</div>
+  <div style="flex:7;background:#3f72b5">الوسيط والمنوال</div>
+  <div style="flex:7;background:#5b7fa3">رتّبي واكتشفي</div>
+  <div style="flex:10;background:#3a7d60">المدى والمختبر والتفسير</div>
+  <div style="flex:4;background:#7a5aa8">الطقس والصحاري</div>
+  <div style="flex:6;background:#c2703a">اختبار الخروج</div>
+  <div style="flex:5;background:#b9a98a">احتياطي</div>
+</div>
+<div class="tl-key"><span>الدقيقة ٠</span><span>٤٥</span></div>
+
+<h2 id="map">مواضع الأنشطة في الكتاب</h2>
+<p>كل نشاط مصنّف: <span class="tag core">أساسي</span> يُنفَّذ في الحصة، و<span class="tag extra">إثرائي</span> إن بقي وقت، و<span class="tag home">واجب</span> في البيت.</p>
+<div class="scroll"><table>
+<tr><th>الصفحة</th><th>فقرة الكتاب</th><th>النشاط</th><th>التصنيف</th><th>الزمن</th></tr>
+<tr><td class="n">٧٥</td><td>استعد: أعاصير المحيط الأطلسي</td><td>١. الطابور الحي</td><td><span class="tag core">أساسي</span></td><td class="n">٦ د</td></tr>
+<tr><td class="n">٧٥</td><td>مفهوم أساسي: الوسيط والمنوال، ومثال ١</td><td>٢. أين ذهب الوسيط؟</td><td><span class="tag core">أساسي</span></td><td class="n">٧ د</td></tr>
+<tr><td class="n">٧٥–٧٦</td><td>مثال ١ + تحقق (أ)</td><td>٣. رتّبي واكتشفي</td><td><span class="tag core">أساسي</span></td><td class="n">٧ د</td></tr>
+<tr><td class="n">٧٦</td><td>المدى + مثال ٢ + تحقق (ب)</td><td>٤. مختبر المقاييس مع التفسير المكتوب</td><td><span class="tag core">أساسي</span></td><td class="n">١٠ د</td></tr>
+<tr><td class="n">٧٦–٧٧</td><td>مثال ٣ الطقس ومثال ٤ الصحاري</td><td>مناقشة سريعة</td><td><span class="tag core">أساسي</span></td><td class="n">٤ د</td></tr>
+<tr><td class="n">٧٨–٨٠</td><td>تأكد، تدريب على الاختبار</td><td>٧. اختبار الخروج الفردي</td><td><span class="tag core">أساسي</span></td><td class="n">٦ د</td></tr>
+<tr><td class="n">—</td><td>—</td><td>وقت احتياطي</td><td><span class="tag spare">احتياطي</span></td><td class="n">٥ د</td></tr>
+<tr><td class="n">٧٥</td><td>المفردات</td><td>بطاقات المفردات (رقمي)</td><td><span class="tag extra">إثرائي</span></td><td class="n">٢ د</td></tr>
+<tr><td class="n">٧٦</td><td>مثال ٣، وسؤال ١٥</td><td>٥. بيانات صفّنا: شبر اليد</td><td><span class="tag extra">إثرائي</span></td><td class="n">٨ د</td></tr>
+<tr><td class="n">٧٧ و٧٩</td><td>التبرير ١٧–١٩</td><td>٦. صح أم خطأ؟</td><td><span class="tag extra">إثرائي</span></td><td class="n">٨ د</td></tr>
+<tr><td class="n">—</td><td>التثبيت</td><td>جدار الكلمات</td><td><span class="tag home">واجب</span></td><td class="n">—</td></tr>
+</table></div>
+<p>تدرب وحل المسائل (ص ٧٨–٧٩) مع أنشطة الواجب في البيت.</p>
+
+<h2 id="links">روابط الأنشطة الرقمية</h2>
+<p>تفتحها كل مجموعة على جهازها دون حساب أو تسجيل دخول، وتختار لونها وعدد طالباتها مرة واحدة في بداية الحصة.</p>
+<ul>
+<li><a href="index.html">القائمة الرئيسية للأنشطة</a></li>
+<li>المفهوم (ص ٧٥): <a href="index.html#cards">بطاقات المفردات</a></li>
+<li>مثال ١ وتحقق (أ) (ص ٧٥–٧٦): <a href="index.html#sort">رتّبي واكتشفي</a></li>
+<li>المدى ومثال ٢ (ص ٧٦): <a href="index.html#lab">مختبر المقاييس</a>، وفيه تبويب «بيانات صفّنا» لنشاط الشبر</li>
+<li>التثبيت: <a href="index.html#wall">جدار الكلمات</a></li>
+<li>مثال ٤ والتبرير (ص ٧٧ و٧٩): <a href="index.html#tf">صح أم خطأ؟</a></li>
+<li>التقويم: <a href="index.html#quiz">اختبار الخروج</a></li>
+<li>للمعلمة على السبورة: <a href="index.html#board">لوحة النقاط</a> و<a href="slides.html">العرض التقديمي</a></li>
+</ul>
+<h3>أنشطة قياس هدف الدرس</h3>
+<div class="scroll"><table>
+<tr><th>النشاط</th><th>يقيس</th><th>التصنيف</th><th>المبرر التربوي</th></tr>
+<tr><td><a href="index.html#design">صمّمي البيانات</a></td><td>الإيجاد</td><td><span class="tag extra">إثرائي</span></td><td>مسألة عكسية لها أكثر من حل، في مستوى الإبداع من تصنيف بلوم، وتكشف فهم معنى كل مقياس لا حفظ خطواته</td></tr>
+<tr><td><a href="index.html#judge">احكمي بالبيانات</a></td><td>التفسير</td><td><span class="tag extra">إثرائي</span></td><td>قرار في موقف واقعي، مع مبرر مكتوب تقيّمه الطالبة بالمعيار، ويبيّن أن تساوي الوسيط والمنوال لا يعني تساوي البيانات</td></tr>
+<tr><td><a href="index.html#errors">صيّادة الأخطاء</a></td><td>الإيجاد والتفسير</td><td><span class="tag home">واجب</span></td><td>تحليل حلول خاطئة يستهدف المفاهيم الخاطئة الشائعة، وينمّي مراجعة الطالبة لطريقة تفكيرها</td></tr>
+</table></div>
+
+<h2 id="flow">سير الدرس</h2>
+<p>يبدأ الدرس بالحركة وينتهي بالتفسير: الطالبات يلمسن الوسيط بأجسادهن أولاً، ثم يحسبنه على الجهاز، ثم يطبقنه ويفسّرنه كتابةً.</p>
+<div class="scroll"><table>
+<tr><th>الدقيقة</th><th>المرحلة</th><th>دور المعلمة</th><th>دور الطالبات</th></tr>
+<tr><td class="n">٠–٦</td><td>التهيئة: استعد والطابور الحي</td><td>توزع ٧ بطاقات أعاصير وتسأل: من في المنتصف؟ من تكرر؟ كم المسافة بين الطرفين؟</td><td>يترتبن في طابور أمام الصف ويجبن شفهياً</td></tr>
+<tr><td class="n">٦–١٣</td><td>المفهوم: أين ذهب الوسيط؟ ومثال الطيور</td><td>تضيف طالبة ثامنة، ثم تقرأ المفهوم وتحل مثال ١ مع الصف</td><td>تلتقي الطالبتان الأوسطتان في المنتصف، ويحل الصف المثال</td></tr>
+<tr><td class="n">١٣–٢٠</td><td>التطبيق: رتّبي واكتشفي</td><td>تشغّل اللعبة وتتابع المجموعات</td><td>تُظهر الشاشة في كل جولة الطالبة التي عليها الدور، والبقية يتحققن</td></tr>
+<tr><td class="n">٢٠–٣٠</td><td>المدى ومختبر المقاييس مع التفسير المكتوب</td><td>تعرّف المدى بمثال النقود، ثم تعرض شريحة المعيار</td><td>ينجزن المهام، وتكتب كل طالبة جملة تفسير تقيّمها زميلة</td></tr>
+<tr><td class="n">٣٠–٣٤</td><td>الربط: مثالا الطقس والصحاري</td><td>تناقش المثالين من الشرائح</td><td>يجبن شفهياً ويبررن</td></tr>
+<tr><td class="n">٣٤–٤٠</td><td>التقويم: اختبار الخروج الفردي</td><td>تتابع، ثم تنسخ نتائج كل جهاز</td><td>تجيب كل طالبة وحدها باسمها</td></tr>
+<tr><td class="n">٤٠–٤٥</td><td>احتياطي</td><td>تعوّض التأخر، أو تبدأ نشاطاً إثرائياً</td><td>—</td></tr>
+</table></div>
+
+<h2 id="details">تفاصيل الأنشطة</h2>
+<h3>١. الطابور الحي (استعد، ص ٧٥)</h3>
+<p>الهدف: أن ترى الطالبة الوسيط والمنوال والمدى قبل أن تسمع بأسمائها. الأدوات: ٧ بطاقات كبيرة عليها أعداد الأعاصير: ٨، ٩، ٤، ٧، ٩، ١٥، ٥.</p>
+<ol>
+<li>تقف ٧ طالبات بالبطاقات بترتيب عشوائي، ويوجه بقية الصف ترتيبهن من الأصغر إلى الأكبر.</li>
+<li>من تقف في المنتصف؟ العدد ٨ (ثلاث طالبات عن يمينها وثلاث عن يسارها) = الوسيط.</li>
+<li>هل تشابهت بطاقتان؟ نعم، ٩ = المنوال.</li>
+<li>تمد طالبتا الطرفين (٤ و١٥) حبلاً بينهما: طول الحبل = ١٥ − ٤ = ١١ = المدى.</li>
+<li>سؤال استعد (٢): المتوسط الحسابي = ٥٧ ÷ ٧ ≈ ٨٫١، قريب جداً من الوسيط ٨.</li>
+</ol>
+<h3>٢. أين ذهب الوسيط؟ (مفهوم أساسي، ص ٧٥)</h3>
+<p>الهدف: اكتشاف قاعدة الوسيط عندما يكون عدد البيانات زوجياً.</p>
+<ol>
+<li>تنضم طالبة ثامنة ببطاقة ٦ إلى الطابور: ٤، ٥، ٦، ٧، ٨، ٩، ٩، ١٥.</li>
+<li>تسأل المعلمة: من في المنتصف الآن؟ لا أحد، بل طالبتان (٧ و٨).</li>
+<li>تخطو الطالبتان خطوة نحو بعضهما وتلتقيان في المنتصف: (٧ + ٨) ÷ ٢ = ٧٫٥.</li>
+<li>يقرأ الصف التعبير اللفظي والمثالين في الكتاب، ثم مثال المنوالين (٢٨ و٤٦).</li>
+</ol>
+<h3>٣. رتّبي واكتشفي (مثال ١ وتحقق أ، ص ٧٥–٧٦)</h3>
+<p>الهدف: إتقان خطوة الترتيب قبل تحديد الوسيط. النوع: لعبة سحب وإفلات على جهاز المجموعة، مع نقاط للمجموعات.</p>
+<ol>
+<li>تظهر بطاقات الأعداد مبعثرة، فتسحبها المجموعة إلى الترتيب الصحيح.</li>
+<li>تضغط على بطاقة الوسيط ثم على بطاقة المنوال، ثم تختار المدى (محاولتان).</li>
+<li>الجولات: الطيور (الوسيط ٢٨، المنوال ١٨)، البنايات (الوسيط ٣٠، المنوال ٤٠)، درجات الحرارة الزوجية ٣٥، ٣٦، ٣٦، ٣٨، ٤١، ٤٢ (الوسيط ٣٧)، سرعات الحيوانات.</li>
+<li>تُظهر الشاشة في كل جولة الطالبة التي عليها الدور.</li>
+</ol>
+<h3>٤. مختبر المقاييس (المدى ومثال ٢، ص ٧٦)</h3>
+<p>الهدف: أن تكتشف الطالبة ماذا يقيس المدى، وأن القيمة المتطرفة تغير المدى والمتوسط ولا تغير الوسيط. النوع: محاكاة بأشرطة منزلقة تعرض القيم كنقاط على خط أعداد، وتحسب المقاييس الأربعة فورياً.</p>
+<ol>
+<li>البداية ببيانات النقود: ١٢٥، ٤٥، ٦٧، ١٥٠، ٣٢، ٤٥، ١٢. المدى ١٣٨، والوسيط ٤٥.</li>
+<li>المهمة أ: غيّري ١٥٠ إلى ٣٠٠. ما الذي تغير؟ (المدى والمتوسط تغيرا، والوسيط بقي ٤٥).</li>
+<li>المهمة ب: اجعلي المدى أصغر من ٢٠ دون تغيير الوسيط. كيف تبدو النقاط الآن؟ (متجمعة).</li>
+<li>المهمة ج: اجعلي المدى صفراً (كل القيم متساوية).</li>
+<li>التفسير المكتوب: تكتب الطالبة جملة بالإطار «المدى ___، وهذا يعني أن البيانات ___ لأن ___»، وتقيّمها زميلة بالمعيار. المستوى ٣ يكسب المجموعة ٣ نقاط.</li>
+<li>تحقق (ب) درجات نوف: المدى = ٩٨ − ٧٠ = ٢٨، وتصفه المجموعة بجملة بالمعيار نفسه.</li>
+</ol>
+<h3>٥. بيانات صفّنا: شبر اليد (إثرائي، ص ٧٦)</h3>
+<p>الهدف: تطبيق المقاييس الأربعة على بيانات حقيقية جمعتها الطالبات. الأدوات: مسطرة لكل مجموعة، وورقة لاصقة لكل طالبة.</p>
+<ol>
+<li>تقيس كل طالبة شبرها لأقرب سنتيمتر وتكتبه على الورقة.</li>
+<li>تلصق الورقة فوق قيمتها على شريط الأعداد، فيتكون تمثيل بالنقاط مثل تأكد (٣).</li>
+<li>تحسب كل مجموعة المقاييس، وتدخل البيانات في تبويب «بيانات صفّنا» للتحقق.</li>
+<li>مناقشة: أي مقياس يصف «شبر الطالبة النموذجية» في صفنا؟ وهل بياناتنا متجمعة أم منتشرة؟</li>
+</ol>
+<h3>٦. صح أم خطأ؟ (إثرائي، ص ٧٧ و٧٩)</h3>
+<p>الهدف: تفسير المقاييس لا حسابها فقط، بالصيغة التي تأتي بها الاختبارات. عشر عبارات، ٢٠ ثانية لكل عبارة، والإجابة الخاطئة تعرض تلميحاً للنقاش، ثم زر «اعرضي الشرح بعد النقاش».</p>
+<h3>٧. اختبار الخروج الفردي (ص ٧٩–٨٠)</h3>
+<p>تجيب كل طالبة وحدها على جهاز المجموعة بالتناوب، ونتيجتها لا تُضاف إلى نقاط المجموعة:</p>
+<ol>
+<li>تكتب اسمها ثم تجيب عن ٩ أسئلة اختيار من متعدد. لكل سؤال محاولتان، بعدهما يظهر الحل دون احتساب.</li>
+<li>السؤال العاشر تفسير مكتوب: «مدى الدرجات ٦. اكتبي جملة تفسّرين فيها معنى هذا المدى»، تقيّمه الطالبة بالمعيار.</li>
+<li>تظهر لها شاشة نتيجة: الصحيح من أول محاولة، ومستوى التفسير، وما تحتاج مراجعته مصنّفاً حسب نوع الخطأ.</li>
+<li>تضغط «طالبة جديدة» وتعطي الجهاز للتالية. في النهاية تضغط المعلمة «نسخ نتائج هذا الجهاز» وتلصقها في جدول النتائج.</li>
+</ol>
+
+<h2 id="assess">التقويم والواجب والتمايز</h2>
+<p>التقويم الختامي فردي باختبار الخروج، والتكويني يجري داخل الأنشطة: لوحة نقاط المجموعات، وجملة التفسير المكتوبة في المختبر.</p>
+<p><b>الواجب المنزلي:</b> تدرب وحل المسائل ٦، ٧، ٨، ١٠، ١٤ (ص ٧٨–٧٩)، وتدريب على الاختبار ٢١ (ص ٨٠)، ورقمياً: <a href="index.html#wall">جدار الكلمات</a> و<a href="index.html#errors">صيّادة الأخطاء</a>.</p>
+<h3>المساءلة الفردية داخل المجموعات</h3>
+<ul>
+<li>تختار المجموعة عدد طالباتها في الصفحة الرئيسية، فتُظهر كل جولة «الدور الآن: الطالبة رقم …»، والبقية يتحققن معها.</li>
+<li>لكل سؤال اختيار محاولتان فقط، فلا تُحل الأسئلة بالحذف والمحاولة المتكررة.</li>
+<li>اختبار الخروج فردي بالاسم، ونتائجه تُنسخ من كل جهاز في سطر لكل طالبة.</li>
+</ul>
+<h3>معيار التفسير المكتوب</h3>
+<p>يُستخدم في مختبر المقاييس (تقييم زميلة)، وفي «احكمي بالبيانات» وسؤال التفسير في اختبار الخروج (تقييم ذاتي).</p>
+<div class="scroll"><table>
+<tr><th>المستوى</th><th>الوصف</th><th>مثال (مدخرات العمّال)</th></tr>
+<tr><td>١</td><td>ذكرت قيمة المقياس فقط</td><td>«المدى ١٣٨»</td></tr>
+<tr><td>٢</td><td>القيمة ومعناها</td><td>«المدى ١٣٨، فالبيانات متباعدة»</td></tr>
+<tr><td>٣</td><td>القيمة ومعناها وسياقها</td><td>«المدى ١٣٨، فمدخرات العمّال متباعدة جداً: بعضهم يوفّر ١٢ ريالاً وبعضهم ١٥٠»</td></tr>
+</table></div>
+<h3>التمايز</h3>
+<div class="scroll"><table>
+<tr><th>الفئة</th><th>الإجراء</th></tr>
+<tr><td>طالبات يحتجن دعماً</td><td>بطاقات أرقام ورقية يرتبنها بأيديهن قبل اللعبة، ومجموعات بيانات فردية العدد أولاً</td></tr>
+<tr><td>طالبات متميزات</td><td>تحدٍّ (١٦) ص ٧٩: إيجاد قيمة مفقودة من المتوسط، وسؤال (١٤): اقتراح بيانات يكون الوسيط فيها أفضل مقياس</td></tr>
+<tr><td>مهمة إثرائية</td><td>كوّني مجموعة من ٥ قيم وسيطها ١٠ ومنوالها ١٢ ومداها ٨ (نشاط «صمّمي البيانات»)</td></tr>
+</table></div>
+<h3>أخطاء شائعة وأين يعالجها الدرس</h3>
+<div class="scroll"><table>
+<tr><th>الخطأ</th><th>النشاط الذي يعالجه</th></tr>
+<tr><td>أخذ العدد الأوسط قبل ترتيب البيانات</td><td>١ و٣: الترتيب خطوة إجبارية قبل اختيار الوسيط</td></tr>
+<tr><td>اختيار أحد العددين الأوسطين في العدد الزوجي</td><td>٢: الطالبتان تلتقيان في المنتصف</td></tr>
+<tr><td>الخلط بين المنوال وأكبر قيمة</td><td>٣: بيانات الطيور منوالها ١٨ وأكبر قيمة ٤٤</td></tr>
+<tr><td>المدى = أكبر قيمة فقط</td><td>١ و٤: الحبل بين الطرفين، ومهمة «اجعلي المدى صفراً»</td></tr>
+<tr><td>«لا يوجد منوال» تُكتب صفراً</td><td>٤: درجات نوف ليس لها منوال، ومثال الصحاري</td></tr>
+<tr><td>حساب المقاييس دون تفسيرها</td><td>٤ و٥ و٦: جملة تصف التوزيع بعد كل حساب، بالمعيار</td></tr>
+</table></div>
+
+<h2 id="review">التقييم والتحسينات</h2>
+<p>راجعتُ الأنشطة بعين مقيّم صارم، فظهرت ثلاث نقاط ضعف، وطُبّق التحسين المقترح لكل منها في هذه النسخة:</p>
+<div class="scroll"><table>
+<tr><th>نقطة الضعف</th><th>التحسين المطبّق</th></tr>
+<tr><td>النقاط كانت للجهاز (للمجموعة)، فلا تقيس تعلّم كل طالبة، ولم تكن النتائج تصل إلى المعلمة</td><td>اختبار خروج فردي بالاسم، وشاشة نتيجة بأنواع الأخطاء، ونسخ النتائج، وتناوب الأدوار داخل المجموعة</td></tr>
+<tr><td>الأنشطة كانت أكثر مما تتسع له ٤٥ دقيقة، دون وقت للانتقال</td><td>مسار أساسي في ٤٠ دقيقة مع ٥ دقائق احتياطية، ووسوم أساسي وإثرائي وواجب</td></tr>
+<tr><td>أغلب الأسئلة كانت تقيس التعرّف على الإجابة لا إنتاجها، والتفسير يُقاس بأضعف صورة</td><td>جملة تفسير مكتوبة بإطار مساعد، ومعيار من ثلاثة مستويات، ومحاولتان فقط لأسئلة الاختيار</td></tr>
+</table></div>
+
+<footer>المصدر: كتاب الرياضيات للصف السادس الابتدائي، الدرس ٢-٥ (ص ٧٥–٨٠). روابط الصفحة: <a href="lesson.html">صفحة الدرس</a> · <a href="index.html">الأنشطة</a> · <a href="slides.html">العرض التقديمي</a></footer>
+</main>
+</body>
+</html>
