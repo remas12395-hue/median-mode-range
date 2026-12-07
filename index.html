@@ -617,12 +617,13 @@ function qShow(){const q=QZ[Q.i];Q.miss=0;Q.fe=null;$('#qCount').textContent=`${
   fb.className='fb bad';fb.textContent=q.f[k]+' لديكِ محاولة أخرى.'};
  $('#qNext').onclick=()=>{if(Q.i<QZ.length-1){Q.i++;qShow()}else qWritten()}}
 function qWritten(){$('#qCount').textContent=`${Q.name} · السؤال ${A(QZ.length+1)} من ${A(QZ.length+1)}`;$('#qProg').style.width=(QZ.length/(QZ.length+1)*100)+'%';
- $('#qBox').innerHTML=`<div class="panel"><p class="stmt" style="font-size:clamp(22px,3vw,28px);margin:0 0 10px">${QW.q}</p><textarea id="qTxt" class="txt" rows="3" placeholder="${QW.ph}"></textarea>${rubricHTML('qR','قيّمي جملتك بصدق')}<div class="row"><button class="btn" id="qEnd" type="button" disabled>أنهي الاختبار</button></div></div>`;
- $('#qTxt').oninput=()=>{$('#qEnd').disabled=$('#qTxt').value.trim().length<10};rubricBind('qR');
- $('#qEnd').onclick=qSummary}
+ $('#qBox').innerHTML=`<div class="panel"><p class="stmt" style="font-size:clamp(22px,3vw,28px);margin:0 0 10px">${QW.q}</p><textarea id="qTxt" class="txt" rows="3" placeholder="${QW.ph}"></textarea>${rubricHTML('qR','قيّمي جملتك بصدق')}<div class="row"><button class="btn" id="qEnd" type="button">سلّمي الاختبار</button></div><div class="fb" id="qEf"></div></div>`;
+ let warned=false;rubricBind('qR');
+ $('#qTxt').oninput=()=>{warned=false;$('#qEf').textContent='';$('#qEf').className='fb'};
+ $('#qEnd').onclick=()=>{const t=$('#qTxt').value.trim();if(t.length<10&&!warned){warned=true;const f=$('#qEf');f.className='fb bad';f.textContent=t?'جملتك قصيرة. أكملي التفسير، أو اضغطي «سلّمي الاختبار» مرة أخرى للتسليم كما هي.':'لم تكتبي التفسير بعد. اكتبيه، أو اضغطي «سلّمي الاختبار» مرة أخرى للتسليم دونه.';return}qSummary()}}
 function qSummary(){const lvl=rubricLevel('qR'),txt=$('#qTxt').value.trim().replace(/\s+/g,' ');const wrong=Q.log.filter(x=>!x.ok);
  const cats=[...new Set(wrong.map(x=>x.e).filter(Boolean))];
- const line=`الاسم: ${Q.name} | الصحيح من أول محاولة: ${A(Q.first)} من ${A(QZ.length)} | التفسير المكتوب: ${A(lvl)} من ٣ | الأخطاء: ${wrong.length?wrong.map(x=>`${x.e||'—'} (س${A(x.n)})`).join('، '):'لا يوجد'} | التفسير: «${txt}»`;
+ const line=`الاسم: ${Q.name} | الصحيح من أول محاولة: ${A(Q.first)} من ${A(QZ.length)} | التفسير المكتوب: ${A(lvl)} من ٣ | الأخطاء: ${wrong.length?wrong.map(x=>`${x.e||'—'} (س${A(x.n)})`).join('، '):'لا يوجد'} | التفسير: ${txt?`«${txt}»`:'لم يُكتب'}`;
  RESULTS.push({line});saveRes();finish('quiz');$('#qProg').style.width='100%';$('#qCount').textContent='';
  $('#qBox').innerHTML=`<div class="done-box" style="text-align:start"><p class="big2">${esc(Q.name)}</p><p style="font-weight:700">الإجابات الصحيحة من أول محاولة: ${A(Q.first)} من ${A(QZ.length)} · التفسير المكتوب: المستوى ${A(lvl)} من ٣</p>${cats.length?`<p style="font-weight:700;margin-bottom:0">ما تحتاجين مراجعته:</p><ul class="errs">${cats.map(c=>`<li><b>${c}</b>: ${TIP[c]||''} (الأسئلة: ${wrong.filter(x=>x.e===c).map(x=>A(x.n)).join('، ')})</li>`).join('')}</ul>`:'<p>أحسنتِ! لا أخطاء من أول محاولة.</p>'}<div class="row" style="margin-top:12px"><button class="btn" id="qCopy" type="button">نسخ نتيجتي</button><button class="btn alt" id="qNew" type="button">طالبة جديدة</button></div><div class="fb" id="qCf"></div></div>`;
  $('#qCopy').onclick=()=>copyText(line,$('#qCf'));$('#qNew').onclick=qStart}
